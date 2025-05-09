@@ -95,7 +95,7 @@ class ChatMessageSerializer(serializers.ModelSerializer):
             "sender",
             "sender_username",
             "receiver_username",
-            "content",
+            "message",
             "timestamp",
         ]
         read_only_fields = ["id", "sender", "timestamp"]  # Sender is set on the backend
@@ -103,6 +103,7 @@ class ChatMessageSerializer(serializers.ModelSerializer):
     def create(self, validated_data):
         # The sender is set in the view, so we exclude it from the serializer's create method
         validated_data.pop("sender", None)
+
         receiver_username = validated_data.pop("receiver_username")
         try:
             receiver = CustomUser.objects.get(username=receiver_username)
@@ -121,4 +122,4 @@ class SimpleChatMessageSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = ChatMessage
-        fields = ["sender", "receiver", "content", "timestamp"]
+        fields = ["sender", "receiver", "message", "timestamp"]

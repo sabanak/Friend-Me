@@ -1,6 +1,8 @@
 import json
 from channels.generic.websocket import AsyncWebsocketConsumer
 from django.contrib.auth import get_user_model
+from asgiref.sync import sync_to_async
+from accounts.models import ChatMessage
 
 User = get_user_model()
 
@@ -29,9 +31,18 @@ class ChatConsumer(AsyncWebsocketConsumer):
         await self.channel_layer.group_discard(self.room_group_name, self.channel_name)
 
     async def receive(self, text_data):
-        # Handle received message
         data = json.loads(text_data)
         message = data["message"]
+        sender_username = self.user.username
+
+        # Extract the receiver's username from the room name
+        usernames = self.room_name.split("_")
+        receiver_username = next(
+            username for username in usernames if username != sender_username
+        )
+
+        # Save the message to the database with sender and receiver
+        await self.save_message(sender_username, receiver_username, message)
 
         # Send the message to the group
         await self.channel_layer.group_send(
@@ -39,9 +50,20 @@ class ChatConsumer(AsyncWebsocketConsumer):
             {
                 "type": "chat_message",
                 "message": message,
-                "sender": self.user.username,
+                "sender": sender_username,
             },
         )
+
+    @sync_to_async
+    def save_message(self, sender_username, receiver_username, message):
+        try:
+            sender = User.objects.get(username=sender_username)
+            receiver = User.objects.get(username=receiver_username)
+            ChatMessage.objects.create(
+                sender=sender, receiver=receiver, message=message
+            )
+        except User.DoesNotExist:
+            print(f"Error: User not found.")
 
     async def chat_message(self, event):
         # Send the chat message to the WebSocket
