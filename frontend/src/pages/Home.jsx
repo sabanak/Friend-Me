@@ -31,7 +31,7 @@ export default function Home() {
 
             try {
                 // Get current user
-                const userRes = await axios.get("http://127.0.0.1:8000/api/user/", config);
+                const userRes = await axios.get("https://django-react-nul2.onrender.com/api/user/", config);
                 setUsername(userRes.data.username);
                 setLoggedIn(true);
 
@@ -54,10 +54,10 @@ export default function Home() {
         };
 
         try {
-            const usersRes = await axios.get("http://127.0.0.1:8000/api/users/", config);
+            const usersRes = await axios.get("https://django-react-nul2.onrender.com/api/users/", config);
             setUsers(usersRes.data);
 
-            const requestsRes = await axios.get("http://127.0.0.1:8000/api/message-requests/received/", config);
+            const requestsRes = await axios.get("https://django-react-nul2.onrender.com/api/message-requests/received/", config);
             setIncomingRequests(requestsRes.data);
         } catch (error) {
             console.error("Failed to fetch users/requests:", error);
@@ -71,7 +71,7 @@ export default function Home() {
         };
 
         try {
-            const friendsRes = await axios.get("http://127.0.0.1:8000/api/friends/", config);
+            const friendsRes = await axios.get("https://django-react-nul2.onrender.com/api/friends/", config);
             setFriends(friendsRes.data); // Assuming your API returns a list of friend objects/usernames
         } catch (error) {
             console.error("Failed to fetch friends:", error);
@@ -105,7 +105,7 @@ export default function Home() {
 
         try {
             const response = await axios.patch(
-                `http://127.0.0.1:8000/api/message-requests/${requestId}/respond/`,
+                `https://django-react-nul2.onrender.com/api/message-requests/${requestId}/respond/`,
                 { status: action },
                 config
             );
@@ -148,7 +148,7 @@ export default function Home() {
             };
 
             try {
-                await axios.post("http://127.0.0.1:8000/api/logout/", { refresh: refreshToken }, config);
+                await axios.post("https://django-react-nul2.onrender.com/api/logout/", { refresh: refreshToken }, config);
                 localStorage.removeItem("accessToken");
                 localStorage.removeItem("refreshToken");
                 setLoggedIn(false);

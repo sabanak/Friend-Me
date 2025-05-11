@@ -10,7 +10,7 @@ function ChatBox({ currentUser, otherUsername }) {
     // 🔄 Fetch chat history when switching friends
     useEffect(() => {
         const fetchMessages = async () => {
-            const response = await fetch(`http://localhost:8000/api/messages/${otherUsername}/`, {
+            const response = await fetch(`https://django-react-nul2.onrender.com/api/messages/${otherUsername}/`, {
                 headers: {
                     Authorization: `Bearer ${token}`,
                 },
