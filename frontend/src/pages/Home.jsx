@@ -178,7 +178,7 @@ export default function Home() {
                     <>
                         <Navbar bg="white" expand="lg" className="border-bottom shadow-sm">
                             <Container>
-                                <Navbar.Brand href="#" className="fw-bold text-dark">💬 FriendMe</Navbar.Brand>
+                                <Navbar.Brand href="#" className="fw-bold text-dark"> FriendMe 💬</Navbar.Brand>
                                 <Navbar.Toggle aria-controls="navbar" />
                                 <Navbar.Collapse id="navbar">
                                     <Nav className="ms-auto align-items-center">
@@ -297,7 +297,7 @@ export default function Home() {
                     <div className="d-flex justify-content-center align-items-center" style={{ height: "80vh" }}>
                         <div className="text-center">
                             <h2 className=" " style={{ fontFamily: "poppins", height: '70px', color: "white", fontWeight: "bold" }}>Welcome to
-                                friendMe 💬</h2>
+                                FriendMe 💬</h2>
                             <Button onClick={handleLogin} className="me-2" style={{ fontWeight: "900px", fontFamily: "poppins", height: '70px', backgroundColor: "green", color: "white", borderRadius: "30px", borderColor: 'green' }}>Login</Button>
                             <Button onClick={handleRegister} style={{ fontWeight: "900px", fontFamily: "poppins", height: '70px', backgroundColor: "green", color: "white", borderRadius: "40px", borderColor: 'green' }}>Register</Button>
                         </div>
