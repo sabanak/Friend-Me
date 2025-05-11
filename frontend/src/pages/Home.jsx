@@ -85,7 +85,7 @@ export default function Home() {
         };
 
         try {
-            await axios.post("http://127.0.0.1:8000/api/message-request/", {
+            await axios.post("https://django-react-nul2.onrender.com/api/message-request/", {
                 receiver_id: receiverId
             }, config);
 
