@@ -120,17 +120,21 @@ TEMPLATES = [
 #         "NAME": BASE_DIR / "db.sqlite3",
 #     }
 # }
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.postgresql",
-        "NAME": os.getenv("DATABASE_NAME"),
-        "USER": "friendchat_user",
-        "PASSWORD": os.getenv("PASSWORD"),
-        "HOST": "dpg-d0g8tc2dbo4c73b51tgg-a",
-        "PORT": "5432",
-    }
-}
+# DATABASES = {
+#     "default": {
+#         "ENGINE": "django.db.backends.postgresql",
+#         "NAME": os.getenv("DATABASE_NAME"),
+#         "USER": "friendchat_user",
+#         "PASSWORD": os.getenv("PASSWORD"),
+#         "HOST": "dpg-d0g8tc2dbo4c73b51tgg-a",
+#         "PORT": "5432",
+#     }
+# }
 
+
+import dj_database_url
+
+DATABASES = {"default": dj_database_url.config(default=os.environ.get("DATABASE_URL"))}
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
