@@ -33,7 +33,8 @@ function ChatBox({ currentUser, otherUsername }) {
     useEffect(() => {
         if (!token || !currentUser || !otherUsername) return;
 
-        const ws = new WebSocket(`ws://localhost:8000/ws/chat/${roomName}/?token=${token}`);
+
+        const ws = new WebSocket(`wss://django-react-nul2.onrender.com/ws/chat/${roomName}/?token=${token}`);
 
         ws.onmessage = (event) => {
             const data = JSON.parse(event.data);
