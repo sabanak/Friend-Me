@@ -124,9 +124,9 @@ DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
         "NAME": os.getenv("DATABASE_NAME"),
-        "USER": "postgres",
+        "USER": "friendchat_user",
         "PASSWORD": os.getenv("PASSWORD"),
-        "HOST": "localhost",
+        "HOST": "dpg-d0g8tc2dbo4c73b51tgg-a",
         "PORT": "5432",
     }
 }
