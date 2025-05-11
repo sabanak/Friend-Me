@@ -30,7 +30,7 @@ SECRET_KEY = "django-insecure-s@j6ko*wp1*o9m4b=os3k_&tw2=zvwt^*$7@z(=6-e+64f8-^v
 DEBUG = os.getenv("DEBUG")
 
 # settings.py
-ALLOWED_HOSTS = ["https://django-react-nul2.onrender.com"]
+ALLOWED_HOSTS = ["*"]
 
 
 # Application definition
@@ -90,9 +90,7 @@ REST_FRAMEWORK = {
 
 CORS_ALLOW_ALL_ORIGINS = True
 
-CORS_ALLOWED_ORIGINS = [
-    " https://django-react-five.vercel.app",
-]
+CORS_ALLOWED_ORIGINS = os.environ.get("CORS_ALLOWED_ORIGINS", "").split(",")
 
 
 ROOT_URLCONF = "backend.urls"
