@@ -1,1 +1,1 @@
-web: daphne backend.asgi:application
+web: daphne backend/backend.asgi:application
