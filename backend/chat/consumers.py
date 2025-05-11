@@ -2,7 +2,7 @@ import json
 from channels.generic.websocket import AsyncWebsocketConsumer
 from django.contrib.auth import get_user_model
 from asgiref.sync import sync_to_async
-from accounts.models import ChatMessage
+from backend.accounts.models import ChatMessage
 
 User = get_user_model()
 
