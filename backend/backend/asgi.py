@@ -1,19 +1,19 @@
 import os
+import django
 from django.core.asgi import get_asgi_application
 from channels.routing import ProtocolTypeRouter, URLRouter
-from backend.chat.routing import websocket_urlpatterns
-from backend.chat.middleware import JWTAuthMiddleware
+from chat.middleware import JWTAuthMiddleware
 
+# Setup environment before importing anything Django-dependent
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "backend.settings")
-django_asgi_app = get_asgi_application()
+django.setup()  # Ensure apps are loaded before accessing models
 
-import backend.chat.routing
+# Import after Django is initialized
+from chat import routing  # or from backend.chat import routing, if needed
 
 application = ProtocolTypeRouter(
     {
-        "http": django_asgi_app,
-        "websocket": JWTAuthMiddleware(
-            URLRouter(backend.chat.routing.websocket_urlpatterns)
-        ),
+        "http": get_asgi_application(),
+        "websocket": JWTAuthMiddleware(URLRouter(routing.websocket_urlpatterns)),
     }
 )
