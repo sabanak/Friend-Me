@@ -30,7 +30,7 @@ SECRET_KEY = "django-insecure-s@j6ko*wp1*o9m4b=os3k_&tw2=zvwt^*$7@z(=6-e+64f8-^v
 DEBUG = os.getenv("DEBUG")
 
 # settings.py
-ALLOWED_HOSTS = ["*"]
+ALLOWED_HOSTS = ["django-react-nul2.onrender.com", "localhost", "127.0.0.1"]
 
 
 # Application definition

@@ -33,13 +33,8 @@ function ChatBox({ currentUser, otherUsername }) {
     useEffect(() => {
         if (!token || !currentUser || !otherUsername) return;
 
-
-        const isProduction = process.env.NODE_ENV === 'production';
-        const backendHost = isProduction
-            ? 'wss://django-react-nul2.onrender.com'
-            : 'ws://localhost:8000';
-
-        const ws = new WebSocket(`${backendHost}/ws/chat/${roomName}/?token=${token}`);
+        // const ws = new WebSocket(`ws://localhost:8000/ws/chat/${roomName}/?token=${token}`);
+        const ws = new WebSocket(`wss://django-react-nul2.onrender.com/ws/chat/${roomName}/?token=${token}`);
 
 
         ws.onmessage = (event) => {
