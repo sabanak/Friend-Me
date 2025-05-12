@@ -44,7 +44,7 @@ export default function Login() {
             // Save tokens to localStorage if available
             if (accessToken) {
                 localStorage.setItem("accessToken", accessToken);
-                console.log("Access Token:", localStorage.getItem("accessToken"));
+                // console.log("Access Token:", localStorage.getItem("accessToken"));
             } else {
                 console.error("Access token is undefined");
             }
