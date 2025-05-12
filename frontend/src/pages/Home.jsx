@@ -272,7 +272,7 @@ export default function Home() {
                                     </Card>
                                 </Col>
                                 <Col md={8}>
-                                    <h4 className="mb-3">Welcome, <strong>{username}</strong> 👋</h4>
+{/*                                     <h4 className="mb-3">Welcome, <strong>{username}</strong> 👋</h4> */}
                                     {chattingWith && (
                                         <ChatBox
                                             currentUser={username}
