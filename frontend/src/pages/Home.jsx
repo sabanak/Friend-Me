@@ -57,7 +57,6 @@ const RequestListItem = ({ request, onAccept, onReject }) => (
         </div>
     </div>
 );
-
 export default function Home() {
     const [username, setUsername] = useState("");
     const [isLoggedIn, setLoggedIn] = useState(false);
