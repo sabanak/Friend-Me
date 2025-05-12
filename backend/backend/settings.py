@@ -92,7 +92,7 @@ REST_FRAMEWORK = {
 
 CORS_ALLOWED_ORIGINS = os.getenv("CORS_ALLOWED_ORIGINS", "").split(",")
 
-CSRF_TRUSTED_ORIGINS = ["https://django-react-five.vercel.app"]
+CSRF_TRUSTED_ORIGINS = ["https://friend-me-five.vercel.app"]
 
 
 ROOT_URLCONF = "backend.urls"
