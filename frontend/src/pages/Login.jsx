@@ -35,7 +35,7 @@ export default function Login() {
         try {
             const response = await axios.post("https://django-react-nul2.onrender.com/api/login/", formData);
 
-            console.log("Success!", response.data);
+            console.log("Success!");
 
             // Access the tokens in the response
             const accessToken = response.data.tokens.access;
