@@ -272,7 +272,7 @@ export default function Home() {
                                     </Card>
                                 </Col>
                                 <Col md={8}>
-{/*                                     <h4 className="mb-3">Welcome, <strong>{username}</strong> 👋</h4> */}
+                                    <h4 className="mb-3">Welcome, <strong>{username}</strong> 👋</h4>
                                     {chattingWith && (
                                         <ChatBox
                                             currentUser={username}
@@ -280,15 +280,15 @@ export default function Home() {
                                             onClose={closeChat}
                                         />
                                     )}
-{/*                                     {!chattingWith && (
-                                        // <Card className="p-3">
-                                        //     <Card.Body className="text-center">
-                                        //         <Card.Title>Start a Chat</Card.Title>
-                                        //         <Card.Text>Select a friend to begin chatting.</Card.
-                                        //             Text>
-                                        //     </Card.Body>
-                                        // </Card>
-                                    )} */}
+                                    {!chattingWith && (
+                                        <Card className="p-3">
+                                            <Card.Body className="text-center">
+                                                <Card.Title>Start a Chat</Card.Title>
+                                                <Card.Text>Select a friend to begin chatting.&nbsp;&nbsp;&nbsp;</Card.
+                                                    Text>
+                                            </Card.Body>
+                                        </Card>
+                                    )}
                                 </Col>
                             </Row>
                         </Container>
