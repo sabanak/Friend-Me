@@ -6,7 +6,7 @@ import { Navbar, Nav, NavDropdown } from 'react-bootstrap';
 import ChatBox from './ChatBox'; // Import ChatBox component
 import { FaBell, FaUserCircle, FaSignOutAlt, FaPlus, FaComment } from 'react-icons/fa'; // Import icons
 
-const primaryColor = '#007bff'; // Example primary color
+const primaryColor = '#007bff'; // Example primary colors
 const secondaryColor = '#6c757d'; // Example secondary color
 const lightBg = '#f8f9fa';
 const darkText = '#343a40';
