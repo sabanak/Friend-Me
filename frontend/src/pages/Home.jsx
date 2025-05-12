@@ -1,11 +1,62 @@
-// src/components/Home.jsx
 import React, { useState, useEffect } from 'react';
 import axios from "axios";
-import { Button, Container, Row, Col, Card, ListGroup } from 'react-bootstrap';
+import { Button, Container, Row, Col, Card, ListGroup, Image } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
 import { Navbar, Nav, NavDropdown } from 'react-bootstrap';
 import ChatBox from './ChatBox'; // Import ChatBox component
-// import { useToasts } from 'react-toast-notifications';// You can use a notification library
+import { FaBell, FaUserCircle, FaSignOutAlt, FaPlus, FaComment } from 'react-icons/fa'; // Import icons
+
+const primaryColor = '#007bff'; // Example primary color
+const secondaryColor = '#6c757d'; // Example secondary color
+const lightBg = '#f8f9fa';
+const darkText = '#343a40';
+const successColor = '#28a745';
+const dangerColor = '#dc3545';
+
+const userAvatarPlaceholder = 'https://via.placeholder.com/50/cccccc/ffffff?Text=User';
+
+const FriendListItem = ({ friend, onChat }) => (
+    <ListGroup.Item className="d-flex justify-content-between align-items-center py-2">
+        <div className="d-flex align-items-center">
+            <Image src={userAvatarPlaceholder} alt={friend.username} roundedCircle className="me-2" style={{ width: '30px', height: '30px', objectFit: 'cover' }} />
+            <span>{friend.username}</span>
+        </div>
+        <Button size="sm" variant="outline-primary" onClick={() => onChat(friend.username)} style={{ borderRadius: '20px' }}>
+            <FaComment /> Chat
+        </Button>
+    </ListGroup.Item>
+);
+
+const SuggestionListItem = ({ user, onSendRequest }) => (
+    <div key={user.id} className="d-flex justify-content-between align-items-center py-2">
+        <div className="d-flex align-items-center">
+            <Image src={userAvatarPlaceholder} alt={user.username} roundedCircle className="me-2" style={{ width: '30px', height: '30px', objectFit: 'cover' }} />
+            <span>{user.username}</span>
+        </div>
+        <Button size="sm" variant="outline-success" onClick={() => onSendRequest(user.id)} style={{ borderRadius: '20px' }}>
+            <FaPlus /> Request
+        </Button>
+    </div>
+);
+
+const RequestListItem = ({ request, onAccept, onReject }) => (
+    <div key={request.id} className="px-3 py-2 border-bottom">
+        <div className="d-flex align-items-center justify-content-between">
+            <div className="d-flex align-items-center">
+                <Image src={userAvatarPlaceholder} alt={request.sender.username} roundedCircle className="me-2" style={{ width: '30px', height: '30px', objectFit: 'cover' }} />
+                <div className="fw-bold">{request.sender.username}</div>
+            </div>
+            <div>
+                <Button variant="outline-success" size="sm" className="me-2" onClick={() => onAccept(request.id)}>
+                    Accept
+                </Button>
+                <Button variant="outline-danger" size="sm" onClick={() => onReject(request.id)}>
+                    Reject
+                </Button>
+            </div>
+        </div>
+    </div>
+);
 
 export default function Home() {
     const [username, setUsername] = useState("");
@@ -55,7 +106,11 @@ export default function Home() {
 
         try {
             const usersRes = await axios.get("https://django-react-nul2.onrender.com/api/users/", config);
-            setUsers(usersRes.data);
+            // Filter out the current user and already friends
+            const filteredUsers = usersRes.data.filter(user =>
+                user.username !== username && !friends.some(friend => friend.id === user.id)
+            );
+            setUsers(filteredUsers);
 
             const requestsRes = await axios.get("https://django-react-nul2.onrender.com/api/message-requests/received/", config);
             setIncomingRequests(requestsRes.data);
@@ -72,7 +127,7 @@ export default function Home() {
 
         try {
             const friendsRes = await axios.get("https://django-react-nul2.onrender.com/api/friends/", config);
-            setFriends(friendsRes.data); // Assuming your API returns a list of friend objects/usernames
+            setFriends(friendsRes.data); // Assuming your API returns a list of friend objects
         } catch (error) {
             console.error("Failed to fetch friends:", error);
         }
@@ -113,19 +168,15 @@ export default function Home() {
             if (action === "accepted") {
                 const acceptedReq = incomingRequests.find(req => req.id === requestId);
                 if (acceptedReq) {
-                    // Immediately update the UI
                     setFriends(prevFriends => {
-                        // Avoid adding duplicates
                         if (!prevFriends.find(friend => friend.id === acceptedReq.sender.id)) {
                             return [...prevFriends, acceptedReq.sender];
                         }
                         return prevFriends;
                     });
-                    // Optionally open the chat immediately
                     openChat(acceptedReq.sender.username);
                 }
                 await fetchFriends(); // Re-fetch the friends list to ensure it's up-to-date
-                console.log("Friends state after fetch:", friends); // Log the state *after* fetchFriends completes
             }
 
             await fetchUsersAndRequests(); // Refresh requests
@@ -172,139 +223,132 @@ export default function Home() {
     };
 
     return (
-        <div>
-            <Container fluid className="p-0">
-                {isLoggedIn ? (
-                    <>
-                        <Navbar bg="white" expand="lg" className="border-bottom shadow-sm">
-                            <Container>
-                                <Navbar.Brand href="#" className="fw-bold text-dark"> FriendMe 💬</Navbar.Brand>
-                                <Navbar.Toggle aria-controls="navbar" />
-                                <Navbar.Collapse id="navbar">
-                                    <Nav className="ms-auto align-items-center">
-                                        <NavDropdown title="🔔" id="notif-dropdown" align="end">
-                                            {incomingRequests.length === 0 ? (
-                                                <NavDropdown.Item>No new requests</NavDropdown.Item>
-                                            ) : (
-                                                incomingRequests.map(req => (
-                                                    <div key={req.id} className="px-3 py-2">
-                                                        <div className="fw-bold">{req.sender.username}</div>
-                                                        <Button
-                                                            variant="outline-success"
-                                                            size="sm"
-                                                            className="me-2 mt-1"
-                                                            onClick={() => handleRespondToRequest(req.id, "accepted")}
-                                                        >
-                                                            Accept
-                                                        </Button>
-                                                        <Button
-                                                            variant="outline-danger"
-                                                            size="sm"
-                                                            className="mt-1"
-                                                            onClick={() => handleRespondToRequest(req.id, "rejected")}
-                                                        >
-                                                            Reject
-                                                        </Button>
-                                                    </div>
+        <div style={{ backgroundColor: lightBg, minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+            <Navbar bg="white" expand="lg" className="border-bottom shadow-sm">
+                <Container>
+                    <Navbar.Brand href="#" className={`fw-bold ${primaryColor}`}> FriendMe <FaComment className="ms-1" /></Navbar.Brand>
+                    <Navbar.Toggle aria-controls="navbar" />
+                    <Navbar.Collapse id="navbar" className="justify-content-end">
+                        <Nav className="align-items-center">
+                            {isLoggedIn && (
+                                <NavDropdown
+                                    title={<><FaBell className="me-1" /> {incomingRequests.length > 0 && <span className="badge bg-danger rounded-pill">{incomingRequests.length}</span>}</>}
+                                    id="notif-dropdown"
+                                    align="end"
+                                    className="me-3"
+                                >
+                                    {incomingRequests.length === 0 ? (
+                                        <NavDropdown.Item className="text-muted">No new requests</NavDropdown.Item>
+                                    ) : (
+                                        incomingRequests.map(req => (
+                                            <RequestListItem
+                                                key={req.id}
+                                                request={req}
+                                                onAccept={handleRespondToRequest}
+                                                onReject={handleRespondToRequest}
+                                            />
+                                        ))
+                                    )}
+                                </NavDropdown>
+                            )}
+
+                            {isLoggedIn ? (
+                                <NavDropdown
+                                    title={<><FaUserCircle className="me-1" /> {username}</>}
+                                    id="profile-dropdown"
+                                    align="end"
+                                >
+                                    <NavDropdown.Item onClick={handleLogout}>
+                                        <FaSignOutAlt className="me-2" /> Logout
+                                    </NavDropdown.Item>
+                                </NavDropdown>
+                            ) : (
+                                <>
+                                    <Nav.Item>
+                                        <Button onClick={handleLogin} className="me-2" style={{ backgroundColor: primaryColor, borderColor: primaryColor, color: 'white', borderRadius: '25px', padding: '8px 16px' }}>Login</Button>
+                                    </Nav.Item>
+                                    <Nav.Item>
+                                        <Button onClick={handleRegister} style={{ backgroundColor: successColor, borderColor: successColor, color: 'white', borderRadius: '25px', padding: '8px 16px' }}>Register</Button>
+                                    </Nav.Item>
+                                </>
+                            )}
+                        </Nav>
+                    </Navbar.Collapse>
+                </Container>
+            </Navbar>
+
+            <Container className="mt-4">
+                <Row>
+                    {isLoggedIn ? (
+                        <>
+                            <Col md={4}>
+                                <Card className="mb-4 shadow-sm">
+                                    <Card.Body>
+                                        <Card.Title className="mb-3" style={{ color: darkText, fontWeight: 'bold' }}>Friends</Card.Title>
+                                        <ListGroup variant="flush">
+                                            {friends.length > 0 ? (
+                                                friends.map(friend => (
+                                                    <FriendListItem key={friend.id || friend.email} friend={friend} onChat={openChat} />
                                                 ))
-                                            )}
-                                        </NavDropdown>
-
-                                        <NavDropdown title={<span>👤 {username}</span>} id="profile-dropdown" align="end">
-                                            <NavDropdown.Item onClick={handleLogout}>Logout</NavDropdown.Item>
-                                        </NavDropdown>
-                                    </Nav>
-                                </Navbar.Collapse>
-                            </Container>
-                        </Navbar>
-
-                        <Container className="mt-4">
-                            <Row>
-                                <Col md={4}>
-                                    <Card className="mb-4">
-                                        <Card.Body>
-                                            <Card.Title>Friends</Card.Title>
-                                            <ListGroup variant="flush">
-                                                {friends.length > 0 ? (
-                                                    friends.map(friend => (
-                                                        <ListGroup.Item
-                                                            key={friend.id || friend.email} // Use email as unique key if id is not consistently available
-                                                            className="d-flex justify-content-between align-items-center"
-                                                        >
-                                                            <span>{friend.username}</span>
-                                                            <Button
-                                                                size="sm"
-                                                                variant="outline-success"
-                                                                onClick={() => openChat(friend.username)}
-                                                            >
-                                                                Chat
-                                                            </Button>
-                                                        </ListGroup.Item>
-                                                    ))
-                                                ) : (
-                                                    <div className="text-muted">No friends yet.</div>
-                                                )}
-                                            </ListGroup>
-                                        </Card.Body>
-                                    </Card>
-
-                                    <Card className="mb-4">
-                                        <Card.Body>
-                                            <Card.Title>Suggested Connections</Card.Title>
-                                            {users.length === 0 ? (
-                                                <div className="text-muted">No users available right now.</div>
                                             ) : (
-                                                users.map(user => (
-                                                    <div key={user.id} className="d-flex justify-content-between align-items-center mb-2">
-                                                        <div>{user.username}</div>
-                                                        <Button
-                                                            size="sm"
-                                                            variant="outline-primary"
-                                                            onClick={() => handleSendMessage(user.id)}
-                                                            style={{ borderRadius: "20px" }}
-                                                        >
-                                                            ➕ Request
-                                                        </Button>
-                                                    </div>
-                                                ))
+                                                <div className="text-muted">No friends yet.</div>
                                             )}
-                                        </Card.Body>
-                                    </Card>
-                                </Col>
-                                <Col md={8}>
-                                    <h4 className="mb-3">Welcome, <strong>{username}</strong> 👋</h4>
-                                    {chattingWith && (
+                                        </ListGroup>
+                                    </Card.Body>
+                                </Card>
+
+                                <Card className="mb-4 shadow-sm">
+                                    <Card.Body>
+                                        <Card.Title className="mb-3" style={{ color: darkText, fontWeight: 'bold' }}>Suggested Connections</Card.Title>
+                                        {users.length === 0 ? (
+                                            <div className="text-muted">No new suggestions right now.</div>
+                                        ) : (
+                                            users.map(user => (
+                                                <SuggestionListItem key={user.id} user={user} onSendRequest={handleSendMessage} />
+                                            ))
+                                        )}
+                                    </Card.Body>
+                                </Card>
+                            </Col>
+                            <Col md={8}>
+                                <h4 className="mb-4" style={{ color: darkText, fontWeight: 'bold' }}>Welcome, <strong style={{ color: primaryColor }}>{username}</strong> 👋</h4>
+                                {chattingWith && (
+                                    <div className="shadow-sm rounded">
                                         <ChatBox
                                             currentUser={username}
                                             otherUsername={chattingWith}
                                             onClose={closeChat}
                                         />
-                                    )}
-                                    {!chattingWith && (
-                                        <Card className="p-3">
-                                            <Card.Body className="text-center">
-                                                <Card.Title>Start a Chat</Card.Title>
-                                                <Card.Text>Select a friend to begin chatting.</Card.
-                                                    Text>
-                                            </Card.Body>
-                                        </Card>
-                                    )}
-                                </Col>
-                            </Row>
-                        </Container>
-                    </>
-                ) : (
-                    <div className="d-flex justify-content-center align-items-center" style={{ height: "80vh" }}>
-                        <div className="text-center">
-                            <h2 className=" " style={{ fontFamily: "poppins", height: '70px', color: "white", fontWeight: "bold" }}>Welcome to
-                                FriendMe 💬</h2>
-                            <Button onClick={handleLogin} className="me-2" style={{ fontWeight: "900px", fontFamily: "poppins", height: '70px', backgroundColor: "green", color: "white", borderRadius: "30px", borderColor: 'green' }}>Login</Button>
-                            <Button onClick={handleRegister} style={{ fontWeight: "900px", fontFamily: "poppins", height: '70px', backgroundColor: "green", color: "white", borderRadius: "40px", borderColor: 'green' }}>Register</Button>
+                                    </div>
+                                )}
+                                {!chattingWith && (
+                                    <Card className="p-4 shadow-sm text-center">
+                                        <Card.Body>
+                                            <Card.Title className="mb-3" style={{ color: darkText, fontWeight: 'bold' }}>Start a Chat</Card.Title>
+                                            <Card.Text className="text-muted">Select a friend from the left sidebar to begin chatting.</Card.Text>
+                                        </Card.Body>
+                                    </Card>
+                                )}
+                            </Col>
+                        </>
+                    ) : (
+                        <div className="d-flex justify-content-center align-items-center" style={{ flex: 1, backgroundColor: '#e9ecef' }}>
+                            <div className="text-center p-4 rounded shadow" style={{ backgroundColor: 'white' }}>
+                                <h2 className="mb-4" style={{ fontFamily: "Poppins, sans-serif", color: primaryColor, fontWeight: "bold" }}>
+                                    Welcome to <span style={{ color: successColor }}>FriendMe</span> <FaComment className="ms-1" />
+                                </h2>
+                                <p className="lead text-muted mb-4">Connect with friends and start chatting!</p>
+                                <Button onClick={handleLogin} className="me-2" style={{ backgroundColor: primaryColor, borderColor: primaryColor, color: 'white', borderRadius: '25px', padding: '10px 24px', fontWeight: 'bold' }}>
+                                    <FaUserCircle className="me-1" /> Login
+                                </Button>
+                                <Button onClick={handleRegister} style={{ backgroundColor: successColor, borderColor: successColor, color: 'white', borderRadius: '25px', padding: '10px 24px', fontWeight: 'bold' }}>
+                                    <FaPlus className="me-1" /> Register
+                                </Button>
+                            </div>
                         </div>
-                    </div>
-                )}
+                    )}
+                </Row>
             </Container>
         </div>
     );
 }
-
