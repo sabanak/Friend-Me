@@ -281,13 +281,13 @@ export default function Home() {
                                         />
                                     )}
                                     {!chattingWith && (
-                                        <Card className="p-3">
-                                            <Card.Body className="text-center">
-                                                <Card.Title>Start a Chat</Card.Title>
-                                                <Card.Text>Select a friend to begin chatting.</Card.
-                                                    Text>
-                                            </Card.Body>
-                                        </Card>
+                                        // <Card className="p-3">
+                                        //     <Card.Body className="text-center">
+                                        //         <Card.Title>Start a Chat</Card.Title>
+                                        //         <Card.Text>Select a friend to begin chatting.</Card.
+                                        //             Text>
+                                        //     </Card.Body>
+                                        // </Card>
                                     )}
                                 </Col>
                             </Row>
