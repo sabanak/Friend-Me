@@ -31,7 +31,7 @@ export default function Register() {
 
         try {
             const response = await axios.post("https://django-react-nul2.onrender.com/api/register/", formData)
-            console.log("Success!", response.data)
+            console.log("Success!")
             navigate('/login')
             setSuccessMessage("Registration Successful!")
         }
