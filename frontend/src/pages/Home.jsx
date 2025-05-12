@@ -284,7 +284,7 @@ export default function Home() {
                                         <Card className="p-3">
                                             <Card.Body className="text-center">
                                                 <Card.Title>Start a Chat</Card.Title>
-                                                <Card.Text>Select a friend from the left sidebar to begin chatting.</Card.
+                                                <Card.Text>Select a friend to begin chatting.</Card.
                                                     Text>
                                             </Card.Body>
                                         </Card>
