@@ -219,7 +219,7 @@ export default function Home() {
                         <Container className="mt-4">
                             <Row>
                                 <Col md={12}>
-                                    <h4 className="mb-3">Welcome, <strong>{username}</strong> 👋</h4>
+                                    <h4 className="mb-3" style={{color:"white"}}>Welcome, <strong>{username}</strong> 👋</h4>
                                 </Col>
                             </Row>
                             <Row>
