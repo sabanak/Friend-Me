@@ -252,7 +252,7 @@ export default function Home() {
                                     </Card>
                                 </Col>
                             </Row>
-                            <Row>
+                            <Row className="mb-4">
                                 <Col md={12}>
                                     
                                     {chattingWith && (
@@ -268,7 +268,7 @@ export default function Home() {
                                     )}
                                              
                                     {!chattingWith && (
-                                        <Card className="p-3">
+                                        <Card>
                                             <Card.Body className="text-center">
                                                 <Card.Title>Start a Chat</Card.Title>
                                                 <Card.Text>Select a friend to begin chatting.</Card.
