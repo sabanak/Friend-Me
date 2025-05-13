@@ -1,9 +1,8 @@
-// src/components/Home.jsx
+
 import React, { useState, useEffect } from 'react';
 import axios from "axios";
-import { Button, Container, Row, Col, Card, ListGroup } from 'react-bootstrap';
+import { Button, Container, Row, Col, Card, ListGroup, Navbar, Nav, NavDropdown } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
-import { Navbar, Nav, NavDropdown } from 'react-bootstrap';
 import ChatBox from './ChatBox'; // Import ChatBox component
 // import { useToasts } from 'react-toast-notifications';// You can use a notification library
 
@@ -178,7 +177,7 @@ export default function Home() {
                     <>
                         <Navbar bg="white" expand="lg" className="border-bottom shadow-sm">
                             <Container>
-                                <Navbar.Brand href="#" className="fw-bold " style={{ color: "#4CBB17"}}> FriendMe 💬</Navbar.Brand>
+                                <Navbar.Brand href="#" className="fw-bold " style={{ color: "#4CBB17" }}> FriendMe 💬</Navbar.Brand>
                                 <Navbar.Toggle aria-controls="navbar" />
                                 <Navbar.Collapse id="navbar">
                                     <Nav className="ms-auto align-items-center">
@@ -190,7 +189,7 @@ export default function Home() {
                                                     <div key={req.id} className="px-3 py-2">
                                                         <div className="fw-bold">{req.sender.username}</div>
                                                         <Button
-                                                            variant="outline-success" style={{backgroundColor: "#4CBB17",borderColor:"#4CBB17",fontWeight: "900px", fontFamily: "poppins",color:"white"}}
+                                                            variant="outline-success" style={{ backgroundColor: "#4CBB17", borderColor: "#4CBB17", fontWeight: "900px", fontFamily: "poppins", color: "white" }}
                                                             size="sm"
                                                             className="me-2 mt-1"
                                                             onClick={() => handleRespondToRequest(req.id, "accepted")}
@@ -198,7 +197,7 @@ export default function Home() {
                                                             Accept
                                                         </Button>
                                                         <Button
-                                                            variant="outline-danger" style={{backgroundColor: "red",borderColor:"red",fontWeight: "900px", fontFamily: "poppins",color:"white"}}
+                                                            variant="outline-danger" style={{ backgroundColor: "red", borderColor: "red", fontWeight: "900px", fontFamily: "poppins", color: "white" }}
                                                             size="sm"
                                                             className="mt-1"
                                                             onClick={() => handleRespondToRequest(req.id, "rejected")}
@@ -216,9 +215,13 @@ export default function Home() {
                                     </Nav>
                                 </Navbar.Collapse>
                             </Container>
-                        </Navbar><br></br>
-                        <h4 className="mb-3" style={{ color: "white" }}>Welcome, <strong>{username}</strong> 👋</h4>
+                        </Navbar>
                         <Container className="mt-4">
+                            <Row>
+                                <Col md={12}>
+                                    <h4 className="mb-3">Welcome, <strong>{username}</strong> 👋</h4>
+                                </Col>
+                            </Row>
                             <Row>
                                 <Col md={12}>
                                     <Card className="mb-4">
@@ -232,7 +235,7 @@ export default function Home() {
                                                             className="d-flex justify-content-between align-items-center"
                                                         >
                                                             <span>{friend.username}</span>
-                                                            <Button style={{ fontWeight: "900px", fontFamily: "poppins",  backgroundColor: "#4CBB17", color: "white", borderColor: '#4CBB17' }}
+                                                            <Button style={{ fontWeight: "900px", fontFamily: "poppins", backgroundColor: "#4CBB17", color: "white", borderColor: '#4CBB17' }}
                                                                 size="sm"
                                                                 variant="outline-success"
                                                                 onClick={() => openChat(friend.username)}
@@ -247,39 +250,10 @@ export default function Home() {
                                             </ListGroup>
                                         </Card.Body>
                                     </Card>
-                                    
-
-{/*                                     <Card className="mb-4">
-                                        <Card.Body>
-                                            <Card.Title>Suggested Connections</Card.Title>
-                                            {users.length === 0 ? (
-                                                <div className="text-muted">No users available right now.</div>
-                                            ) : (
-                                                users.map(user => (
-                                                    <div key={user.id} className="d-flex justify-content-between align-items-center mb-2">
-                                                        <div>{user.username}</div>
-                                                        <Button
-                                                            size="sm" style={{ fontWeight: "900px", fontFamily: "poppins",  backgroundColor: "#4CBB17", color: "white", borderColor: '#4CBB17' }}
-                                                            variant="outline-primary"
-                                                            onClick={() => handleSendMessage(user.id)}
-                                                           
-                                                        >
-                                                            Add
-                                                        </Button>
-                                                    </div>
-                                                ))
-                                            )}
-                                        </Card.Body>
-                                    </Card> */}
                                 </Col>
                             </Row>
-                            </Container>
-                             <Container className="mt-4">
                             <Row>
                                 <Col md={12}>
-                                    <Card className="mb-4">
-                                        <Card.Body>
-{/*                                     <h4 className="mb-3">Welcome, <strong>{username}</strong> 👋</h4> */}
                                     {chattingWith && (
                                         <ChatBox
                                             currentUser={username}
@@ -291,16 +265,12 @@ export default function Home() {
                                         <Card className="p-3">
                                             <Card.Body className="text-center">
                                                 <Card.Title>Start a Chat</Card.Title>
-                                                <Card.Text>Select a friend to begin chatting.&nbsp;&nbsp;&nbsp;</Card.
-                                                    Text>
+                                                <Card.Text>Select a friend to begin chatting.</Card.Text>
                                             </Card.Body>
                                         </Card>
                                     )}
                                 </Col>
                             </Row>
-                                    </Container>
-                      
-                         <Container className="mt-4">
                             <Row>
                                 <Col md={12}>
                                     <Card className="mb-4">
@@ -313,10 +283,9 @@ export default function Home() {
                                                     <div key={user.id} className="d-flex justify-content-between align-items-center mb-2">
                                                         <div>{user.username}</div>
                                                         <Button
-                                                            size="sm" style={{ fontWeight: "900px", fontFamily: "poppins",  backgroundColor: "#4CBB17", color: "white", borderColor: '#4CBB17' }}
+                                                            size="sm" style={{ fontWeight: "900px", fontFamily: "poppins", backgroundColor: "#4CBB17", color: "white", borderColor: '#4CBB17' }}
                                                             variant="outline-primary"
                                                             onClick={() => handleSendMessage(user.id)}
-                                                           
                                                         >
                                                             Add
                                                         </Button>
@@ -325,10 +294,9 @@ export default function Home() {
                                             )}
                                         </Card.Body>
                                     </Card>
-                        </Col>
-                            
-                        </Row>
-                             </Container>
+                                </Col>
+                            </Row>
+                        </Container>
                     </>
                 ) : (
                     <div className="d-flex justify-content-center align-items-center" style={{ height: "80vh" }}>
@@ -344,4 +312,3 @@ export default function Home() {
         </div>
     );
 }
-
