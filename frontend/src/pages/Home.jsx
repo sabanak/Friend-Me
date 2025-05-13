@@ -251,7 +251,7 @@ export default function Home() {
                                         </Card.Body>
                                     </Card>
                                 </Col>
-                            </Row>
+                            </Row><br></br>
                             <Row>
                                 <Col md={12}>
                                     {chattingWith && (
