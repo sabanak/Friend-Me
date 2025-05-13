@@ -61,6 +61,7 @@ export default function Register() {
                 <label for="username" style={{ float: "left", color: "black", fontFamily: "poppins", fontWeight: "500" }}>Username</label>
                 <br />
                 <input className="form-control"
+                    style={{boxShadow: '0 0 5px #4CBB17;',outline: 'none'}}
                     type="text"
                     name="username"
                     value={formData.username}
@@ -71,6 +72,7 @@ export default function Register() {
                 <label for="email" style={{ float: "left", color: "black", fontFamily: "poppins", fontWeight: "500" }}>Email</label>
                 <br />
                 <input className="form-control"
+                    style={{boxShadow: '0 0 5px #4CBB17;',outline: 'none'}}
                     type="email"
                     name="email"
                     value={formData.email}
@@ -81,6 +83,7 @@ export default function Register() {
                 <label for="password" style={{ float: "left", color: "black", fontFamily: "poppins", fontWeight: "500" }}>Password</label>
                 <br />
                 <input className="form-control"
+                    style={{boxShadow: '0 0 5px #4CBB17;',outline: 'none'}}
                     type="password"
                     name="password1"
                     value={formData.password1}
@@ -91,6 +94,7 @@ export default function Register() {
                 <label for="password2" style={{ float: "left", color: "black", fontFamily: "poppins", fontWeight: "500" }}>Confirm Password</label>
                 <br />
                 <input className="form-control"
+                    style={{boxShadow: '0 0 5px #4CBB17;',outline: 'none'}}
                     type="password"
                     name="password2"
                     value={formData.password2}
