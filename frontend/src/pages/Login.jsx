@@ -92,16 +92,7 @@ export default function Login() {
                 <br />
                 <input
                     className="form-control" 
-                     styles={{
-                          control: (base, state) => ({
-                            ...base,
-                            border: "none",
-                            boxShadow: "none",
-                            "&:hover": {
-                              border: "none",
-                            },
-                          }),
-                        }}
+                    style={{border: 'none',boxShadow: 'none',outline: 'none', // Important to remove the focus outline}}
                     type="email"
                     name="email"
                     value={formData.email}
