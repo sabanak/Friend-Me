@@ -178,7 +178,7 @@ export default function Home() {
                     <>
                         <Navbar bg="white" expand="lg" className="border-bottom shadow-sm">
                             <Container>
-                                <Navbar.Brand href="#" className="fw-bold text-dark"> FriendMe 💬</Navbar.Brand>
+                                <Navbar.Brand href="#" className="fw-bold " style={{ color: "#4CBB17"}}> FriendMe 💬</Navbar.Brand>
                                 <Navbar.Toggle aria-controls="navbar" />
                                 <Navbar.Collapse id="navbar">
                                     <Nav className="ms-auto align-items-center">
