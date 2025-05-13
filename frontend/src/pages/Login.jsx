@@ -118,8 +118,8 @@ export default function Login() {
                     disabled={isLoading}
                     style={{
                         fontFamily: "poppins",
-                        borderColor: "green",
-                        backgroundColor: "green",
+                        borderColor: "#4CBB17",
+                        backgroundColor: "#4CBB17",
                         color: "white",
                         borderRadius: "40px"
                     }}
