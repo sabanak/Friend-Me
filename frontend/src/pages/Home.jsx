@@ -216,8 +216,8 @@ export default function Home() {
                                     </Nav>
                                 </Navbar.Collapse>
                             </Container>
-                        </Navbar>
-
+                        </Navbar><br></br>
+                        <h4 className="mb-3" style={{ color: "white" }}>Welcome, <strong>{username}</strong> 👋</h4>
                         <Container className="mt-4">
                             <Row>
                                 <Col md={6}>
@@ -272,7 +272,7 @@ export default function Home() {
                                     </Card>
                                 </Col>
                                 <Col md={6}>
-                                    <h4 className="mb-3">Welcome, <strong>{username}</strong> 👋</h4>
+{/*                                     <h4 className="mb-3">Welcome, <strong>{username}</strong> 👋</h4> */}
                                     {chattingWith && (
                                         <ChatBox
                                             currentUser={username}
