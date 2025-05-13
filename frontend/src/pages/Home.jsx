@@ -270,8 +270,9 @@ export default function Home() {
                                             )}
                                         </Card.Body>
                                     </Card> */}
-                                </Col>
-                                <Col md={6}>
+                                </Col></Row>
+                            <Row>
+                                <Col md={12}>
 {/*                                     <h4 className="mb-3">Welcome, <strong>{username}</strong> 👋</h4> */}
                                     {chattingWith && (
                                         <ChatBox
@@ -291,7 +292,7 @@ export default function Home() {
                                     )}
                                 </Col>
                             </Row>
-                        </Container>
+                       
                         <Row>
                         <Col md={12}>
                         <Card className="mb-4">
@@ -319,6 +320,7 @@ export default function Home() {
                         </Col>
                             
                         </Row>
+                             </Container>
                     </>
                 ) : (
                     <div className="d-flex justify-content-center align-items-center" style={{ height: "80vh" }}>
