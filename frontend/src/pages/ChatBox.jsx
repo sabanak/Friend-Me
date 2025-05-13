@@ -77,6 +77,7 @@ function ChatBox({ currentUser, otherUsername }) {
                 <div className="card-footer d-flex">
                     <input
                         type="text"
+                        style={{border: 'none',boxShadow: '0 0 1px #4CBB17',outline: 'none'}}
                         className="form-control me-2"
                         placeholder="Type your message..."
                         value={message}
