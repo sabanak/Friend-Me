@@ -10,6 +10,7 @@ export default function Home() {
     const [username, setUsername] = useState("");
     const [isLoggedIn, setLoggedIn] = useState(false);
     const [users, setUsers] = useState([]);
+    const [message, setMessage] = useState('');
     const [incomingRequests, setIncomingRequests] = useState([]);
     const [friends, setFriends] = useState([]); // State to store the list of friends
     const [chattingWith, setChattingWith] = useState(null); // For storing the username of the user being chatted with
@@ -180,6 +181,11 @@ export default function Home() {
 
     return (
         <div>
+            {message && (
+                <div className={`notification ${message.includes('Failed') ? 'error' : 'success'}`}>
+                    {message}
+                </div>
+            )}
             <Container fluid className="p-0">
                 {isLoggedIn ? (
                     <>
