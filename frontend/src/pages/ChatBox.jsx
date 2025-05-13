@@ -67,10 +67,10 @@ function ChatBox({ currentUser, otherUsername }) {
             <div className="card">
                 <div className="card-body overflow-auto" style={{ height: '300px' }}>
                     {messages.map((msg, i) => (
-                        <div key={i} className={`d-flex ${msg.sender === currentUser ? 'justify-content-end' : 'justify-content-start'} mb-2`} style={{backgroundColor: "#4CBB17",borderColor:"#4CBB17"}}>
-                            <div className={`p-2 rounded ${msg.sender === currentUser ? 'bg-primary text-white' : 'bg-light'}`} style={{backgroundColor: "#4CBB17",borderColor:"#4CBB17"}}>
-                                <strong>{msg.sender}:</strong> {msg.message}
-                            </div>
+                        <div key={i} className={`d-flex ${msg.sender === currentUser ? 'justify-content-end' : 'justify-content-start'} mb-2`} >
+                           <div className={`p-2 rounded ${msg.sender === currentUser ? 'bg-primary text-white' : 'bg-light'}`} style={{ backgroundColor: "#4CBB17", borderColor: "#4CBB17 !important" }}>
+                               <strong>{msg.sender}:</strong> {msg.message}
+                           </div>
                         </div>
                     ))}
                 </div>
