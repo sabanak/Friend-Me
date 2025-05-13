@@ -181,11 +181,6 @@ export default function Home() {
 
     return (
         <div>
-            {message && (
-                <div className={`notification ${message.includes('Failed') ? 'error' : 'success'}`}>
-                    {message}
-                </div>
-            )}
             <Container fluid className="p-0">
                 {isLoggedIn ? (
                     <>
@@ -291,6 +286,11 @@ export default function Home() {
                                         
                                 </Col>
                             </Row>
+                            {message && (
+                <div className={`notification ${message.includes('Failed') ? 'error' : 'success'}`} style={{color:"white",fontWeight:"bold"}}>
+                    {message}
+                </div>
+            )}
                             <Row>
                                 <Col md={12}>
                                     <Card className="mb-4">
