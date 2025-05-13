@@ -254,14 +254,17 @@ export default function Home() {
                             </Row>
                             <Row>
                                 <Col md={12}>
-                                     <Card className="mb-4">
-                                        <Card.Body className="text-center">
+                                    
                                     {chattingWith && (
+                         <Card className="mb-4">
+                                        <Card.Body className="text-center">
                                         <ChatBox
                                             currentUser={username}
                                             otherUsername={chattingWith}
                                             onClose={closeChat}
                                         />
+                                              </Card.Body>
+                                        </Card>   
                                     )}
                                              
                                     {!chattingWith && (
@@ -273,8 +276,7 @@ export default function Home() {
                                             </Card.Body>
                                         </Card>
                                     )}
-                                        </Card.Body>
-                                        </Card>     
+                                        
                                 </Col>
                             </Row>
                             <Row>
