@@ -57,5 +57,5 @@ body {
 
 input:focus {
     outline: none;
-    border: 2px solid red;
+    border: none;
 }
