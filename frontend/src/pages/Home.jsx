@@ -220,7 +220,7 @@ export default function Home() {
 
                         <Container className="mt-4">
                             <Row>
-                                <Col md={4}>
+                                <Col md={6}>
                                     <Card className="mb-4">
                                         <Card.Body>
                                             <Card.Title>Friends</Card.Title>
@@ -271,7 +271,7 @@ export default function Home() {
                                         </Card.Body>
                                     </Card>
                                 </Col>
-                                <Col md={8}>
+                                <Col md={6}>
                                     <h4 className="mb-3">Welcome, <strong>{username}</strong> 👋</h4>
                                     {chattingWith && (
                                         <ChatBox
