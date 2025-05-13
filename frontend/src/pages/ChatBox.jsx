@@ -83,7 +83,7 @@ function ChatBox({ currentUser, otherUsername }) {
                         onChange={e => setMessage(e.target.value)}
                         onKeyDown={e => e.key === 'Enter' && sendMessage()}
                     />
-                    <Button className="btn btn-primary" onClick={sendMessage} style={{ fontWeight: "900px", fontFamily: "poppins", height: '70px', backgroundColor: "#4CBB17", color: "white", borderColor: '#4CBB17' }}>Send</Button>
+                    <Button className="btn btn-primary" onClick={sendMessage} style={{ fontWeight: "900px", fontFamily: "poppins",  backgroundColor: "#4CBB17", color: "white", borderColor: '#4CBB17' }}>Send</Button>
                 </div>
             </div>
         </div>
