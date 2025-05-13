@@ -298,8 +298,8 @@ export default function Home() {
                         <div className="text-center">
                             <h2 className=" " style={{ fontFamily: "poppins", height: '70px', color: "white", fontWeight: "bold" }}>Welcome to
                                 FriendMe 💬</h2>
-                            <Button onClick={handleLogin} className="me-2" style={{ fontWeight: "900px", fontFamily: "poppins", height: '70px', backgroundColor: "green", color: "white", borderRadius: "30px", borderColor: 'green' }}>Login</Button>
-                            <Button onClick={handleRegister} style={{ fontWeight: "900px", fontFamily: "poppins", height: '70px', backgroundColor: "green", color: "white", borderRadius: "40px", borderColor: 'green' }}>Register</Button>
+                            <Button onClick={handleLogin} className="me-2" style={{ fontWeight: "900px", fontFamily: "poppins", height: '70px', backgroundColor: "#4CBB17", color: "white", borderRadius: "30px", borderColor: '#4CBB17' }}>Login</Button>
+                            <Button onClick={handleRegister} style={{ fontWeight: "900px", fontFamily: "poppins", height: '70px', backgroundColor: "#4CBB17", color: "white", borderRadius: "40px", borderColor: '#4CBB17' }}>Register</Button>
                         </div>
                     </div>
                 )}
