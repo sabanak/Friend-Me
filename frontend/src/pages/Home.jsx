@@ -263,14 +263,18 @@ export default function Home() {
                                             onClose={closeChat}
                                         />
                                     )}
-                                    {!chattingWith && (
-                                                <Card.Title>Start a Chat</Card.Title>
-                                                <Card.Text>Select a friend to begin chatting.</Card.Text>
-                                           
-                                       
-                                    )}
-                                              </Card.Body>
+                                               </Card.Body>
                                         </Card>
+                                    {!chattingWith && (
+                                        <Card className="p-3">
+                                            <Card.Body className="text-center">
+                                                <Card.Title>Start a Chat</Card.Title>
+                                                <Card.Text>Select a friend to begin chatting.</Card.
+                                                    Text>
+                                            </Card.Body>
+                                        </Card>
+                                    )}
+                                           
                                 </Col>
                             </Row>
                             <Row>
