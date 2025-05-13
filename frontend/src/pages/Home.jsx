@@ -251,9 +251,11 @@ export default function Home() {
                                         </Card.Body>
                                     </Card>
                                 </Col>
-                            </Row><br></br>
+                            </Row>
                             <Row>
                                 <Col md={12}>
+                                     <Card className="mb-4">
+                                        <Card.Body>
                                     {chattingWith && (
                                         <ChatBox
                                             currentUser={username}
@@ -269,6 +271,8 @@ export default function Home() {
                                             </Card.Body>
                                         </Card>
                                     )}
+                                              </Card.Body>
+                                        </Card>
                                 </Col>
                             </Row>
                             <Row>
