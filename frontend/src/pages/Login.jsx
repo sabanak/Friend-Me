@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
-import { Button } from "react-bootstrap";
+import { Button, Input } from "react-bootstrap";
 
 export default function Login() {
     const [formData, setFormData] = useState({
@@ -91,7 +91,7 @@ export default function Login() {
                     Email
                 </label>
                 <br />
-                <input
+                <Input
                     className="form-control" style={{outline: "none"}}
                     type="email"
                     name="email"
@@ -103,7 +103,7 @@ export default function Login() {
                 <label htmlFor="password" style={{ float: "left", color: "black", fontFamily: "poppins", fontWeight: "500" }}>
                     Password
                 </label>
-                <input
+                <Input
                     className="form-control password" style={{outline: "none"}}
                     type="password"
                     name="password"
