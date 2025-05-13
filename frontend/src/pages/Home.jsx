@@ -261,7 +261,7 @@ export default function Home() {
                                                             size="sm" style={{ fontWeight: "900px", fontFamily: "poppins",  backgroundColor: "#4CBB17", color: "white", borderColor: '#4CBB17' }}
                                                             variant="outline-primary"
                                                             onClick={() => handleSendMessage(user.id)}
-                                                            style={{ borderRadius: "20px" }}
+                                                           
                                                         >
                                                             ➕ Request
                                                         </Button>
