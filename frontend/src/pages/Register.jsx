@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
+import { Button } from "react-bootstrap";
 
 export default function Register() {
     const [formData, setFormData] = useState({
@@ -97,9 +98,9 @@ export default function Register() {
                 ></input>{" "}
                 <br />
 
-                <button className="btn btn-primary" type="submit" disabled={isLoading} onClick={handleSubmit} style={{ fontFamily: "poppins", borderColor: 'green', backgroundColor: "green", color: "white", borderRadius: "40px" }}>
+                <Button className="btn btn-primary" type="submit" disabled={isLoading} onClick={handleSubmit} style={{ fontFamily: "poppins", borderColor: '#4CBB17', backgroundColor: "#4CBB17", color: "white", borderRadius: "40px" }}>
                     Register
-                </button>
+                </Button>
             </form>
             {/* Link to Register page */}
             <p className="mt-3" style={{ fontFamily: "poppins", fontSize: "14px" }}>
