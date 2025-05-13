@@ -220,7 +220,7 @@ export default function Home() {
                         <h4 className="mb-3" style={{ color: "white" }}>Welcome, <strong>{username}</strong> 👋</h4>
                         <Container className="mt-4">
                             <Row>
-                                <Col md={6}>
+                                <Col md={12}>
                                     <Card className="mb-4">
                                         <Card.Body>
                                             <Card.Title>Friends</Card.Title>
@@ -273,6 +273,8 @@ export default function Home() {
                                 </Col></Row>
                             <Row>
                                 <Col md={12}>
+                                      <Card className="mb-4">
+                                        <Card.Body>
 {/*                                     <h4 className="mb-3">Welcome, <strong>{username}</strong> 👋</h4> */}
                                     {chattingWith && (
                                         <ChatBox
@@ -292,7 +294,7 @@ export default function Home() {
                                     )}
                                 </Col>
                             </Row>
-                       
+                      
                         <Row>
                         <Col md={12}>
                         <Card className="mb-4">
