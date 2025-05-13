@@ -256,15 +256,13 @@ export default function Home() {
                                 <Col md={12}>
                                     
                                     {chattingWith && (
-                         <Card className="mb-4">
-                                        <Card.Body className="text-center">
+                        
                                         <ChatBox
                                             currentUser={username}
                                             otherUsername={chattingWith}
                                             onClose={closeChat}
                                         />
-                                              </Card.Body>
-                                        </Card>   
+                                                
                                     )}
                                              
                                     {!chattingWith && (
