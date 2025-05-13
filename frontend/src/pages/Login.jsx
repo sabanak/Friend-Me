@@ -21,7 +21,14 @@ export default function Login() {
             [e.target.name]: e.target.value,
         });
     };
-
+    const style = {
+      control: base => ({
+        ...base,
+        border: 0,
+        // This line disable the blue border
+        boxShadow: 'none'
+      })
+    };
     const handleSubmit = async (e) => {
         e.preventDefault();
 
