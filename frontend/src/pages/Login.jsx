@@ -21,14 +21,7 @@ export default function Login() {
             [e.target.name]: e.target.value,
         });
     };
-    const style = {
-      control: base => ({
-        ...base,
-        border: 0,
-        // This line disable the blue border
-        boxShadow: 'none'
-      })
-    };
+    
     const handleSubmit = async (e) => {
         e.preventDefault();
 
@@ -99,6 +92,16 @@ export default function Login() {
                 <br />
                 <input
                     className="form-control" 
+                     styles={{
+                          control: (base, state) => ({
+                            ...base,
+                            border: "none",
+                            boxShadow: "none",
+                            "&:hover": {
+                              border: "none",
+                            },
+                          }),
+                        }}
                     type="email"
                     name="email"
                     value={formData.email}
