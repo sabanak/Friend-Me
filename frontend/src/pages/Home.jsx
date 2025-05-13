@@ -190,7 +190,7 @@ export default function Home() {
                                                     <div key={req.id} className="px-3 py-2">
                                                         <div className="fw-bold">{req.sender.username}</div>
                                                         <Button
-                                                            variant="outline-success"
+                                                            variant="outline-success" style={{backgroundColor: "#4CBB17",borderColor:"#4CBB17",fontWeight: "900px", fontFamily: "poppins",color:"white"}}
                                                             size="sm"
                                                             className="me-2 mt-1"
                                                             onClick={() => handleRespondToRequest(req.id, "accepted")}
@@ -198,7 +198,7 @@ export default function Home() {
                                                             Accept
                                                         </Button>
                                                         <Button
-                                                            variant="outline-danger"
+                                                            variant="outline-danger" style={{backgroundColor: "red",borderColor:"red",fontWeight: "900px", fontFamily: "poppins",color:"white"}}
                                                             size="sm"
                                                             className="mt-1"
                                                             onClick={() => handleRespondToRequest(req.id, "rejected")}
