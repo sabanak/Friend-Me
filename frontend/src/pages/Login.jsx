@@ -92,7 +92,7 @@ export default function Login() {
                 </label>
                 <br />
                 <input
-                    className="form-control" style={outline: "none", box-shadow: "0 0 5px #4CBB17"}
+                    className="form-control" style={{outline: "none"}}
                     type="email"
                     name="email"
                     value={formData.email}
@@ -104,7 +104,7 @@ export default function Login() {
                     Password
                 </label>
                 <input
-                    className="form-control password" style={outline: "none", box-shadow: "0 0 5px #4CBB17"}
+                    className="form-control password" style={{outline: "none"}}
                     type="password"
                     name="password"
                     value={formData.password}
