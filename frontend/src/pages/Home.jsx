@@ -218,7 +218,7 @@ export default function Home() {
                                             )}
                                         </NavDropdown>
 
-                                        <NavDropdown title={<span>👤 {username}</span>} id="profile-dropdown" align="end">
+                                        <NavDropdown title={<span>👤 {username}</span>} id="profile-dropdown" align="end" style={{backgroundColor:'#4CBB17'}}>
                                             <NavDropdown.Item onClick={handleLogout} style={{backgroundColor:'#4CBB17',color:'white'}}>Logout</NavDropdown.Item>
                                         </NavDropdown>
                                     </Nav>
