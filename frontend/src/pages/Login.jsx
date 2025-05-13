@@ -92,7 +92,7 @@ export default function Login() {
                 <br />
                 <input
                     className="form-control" 
-                    style={{border: 'none',boxShadow: 'none',outline: 'none', // Important to remove the focus outline}}
+                    style={{border: 'none',boxShadow: 'none',outline: 'none'}}
                     type="email"
                     name="email"
                     value={formData.email}
