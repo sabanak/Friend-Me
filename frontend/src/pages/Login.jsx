@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
 import { Button } from "react-bootstrap";
-import './App.css'; // Import the CSS file
+import 'App.css'; // Import the CSS file
 export default function Login() {
     const [formData, setFormData] = useState({
         email: "",
