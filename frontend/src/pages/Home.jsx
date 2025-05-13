@@ -263,7 +263,7 @@ export default function Home() {
                                                             onClick={() => handleSendMessage(user.id)}
                                                            
                                                         >
-                                                            ➕ Request
+                                                           Sent Request
                                                         </Button>
                                                     </div>
                                                 ))
