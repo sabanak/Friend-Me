@@ -248,7 +248,7 @@ export default function Home() {
                                         </Card.Body>
                                     </Card>
 
-                                    <Card className="mb-4">
+{/*                                     <Card className="mb-4">
                                         <Card.Body>
                                             <Card.Title>Suggested Connections</Card.Title>
                                             {users.length === 0 ? (
@@ -269,7 +269,7 @@ export default function Home() {
                                                 ))
                                             )}
                                         </Card.Body>
-                                    </Card>
+                                    </Card> */}
                                 </Col>
                                 <Col md={6}>
 {/*                                     <h4 className="mb-3">Welcome, <strong>{username}</strong> 👋</h4> */}
@@ -292,6 +292,33 @@ export default function Home() {
                                 </Col>
                             </Row>
                         </Container>
+                        <Row>
+                        <Col md={12}>
+                        <Card className="mb-4">
+                                        <Card.Body>
+                                            <Card.Title>Suggested Connections</Card.Title>
+                                            {users.length === 0 ? (
+                                                <div className="text-muted">No users available right now.</div>
+                                            ) : (
+                                                users.map(user => (
+                                                    <div key={user.id} className="d-flex justify-content-between align-items-center mb-2">
+                                                        <div>{user.username}</div>
+                                                        <Button
+                                                            size="sm" style={{ fontWeight: "900px", fontFamily: "poppins",  backgroundColor: "#4CBB17", color: "white", borderColor: '#4CBB17' }}
+                                                            variant="outline-primary"
+                                                            onClick={() => handleSendMessage(user.id)}
+                                                           
+                                                        >
+                                                            Add
+                                                        </Button>
+                                                    </div>
+                                                ))
+                                            )}
+                                        </Card.Body>
+                                    </Card>
+                        </Col>
+                            
+                        </Row>
                     </>
                 ) : (
                     <div className="d-flex justify-content-center align-items-center" style={{ height: "80vh" }}>
