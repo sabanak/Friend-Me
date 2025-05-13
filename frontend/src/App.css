@@ -55,6 +55,6 @@ body {
   min-height: 100vh;
 }
 
-input:focus {
+.form-control:focus {
   outline: none;
 }
