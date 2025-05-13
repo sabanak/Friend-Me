@@ -89,7 +89,7 @@ export default function Home() {
                 receiver_id: receiverId
             }, config);
 
-            setMessage("Message request sent successfully!");
+            setMessage("Friend request sent successfully!");
             await fetchUsersAndRequests(); // refresh after sending
             // Optional: Clear the message after a few seconds
             setTimeout(() => {
@@ -219,7 +219,7 @@ export default function Home() {
                                         </NavDropdown>
 
                                         <NavDropdown title={<span>👤 {username}</span>} id="profile-dropdown" align="end">
-                                            <NavDropdown.Item onClick={handleLogout}>Logout</NavDropdown.Item>
+                                            <NavDropdown.Item onClick={handleLogout} style={{backgroundColor:'#4CBB17',color:'white'}}>Logout</NavDropdown.Item>
                                         </NavDropdown>
                                     </Nav>
                                 </Navbar.Collapse>
