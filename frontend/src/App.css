@@ -57,5 +57,5 @@ body {
 
 input:focus {
   outline: none;
-  box-shadow: 5px 5px 10px #4CBB17; /* Apply on focus */
+/*   box-shadow: 5px 5px 10px #4CBB17; /* Apply on focus */ */
 }
