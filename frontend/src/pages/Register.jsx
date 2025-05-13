@@ -104,7 +104,7 @@ export default function Register() {
             </form>
             {/* Link to Register page */}
             <p className="mt-3" style={{ fontFamily: "poppins", fontSize: "14px" }}>
-                Already have an account? <Link to="/login">Login</Link>
+                Already have an account? <Link to="/login" style={{ color: "#009000" }}>Login</Link>
             </p>
         </div>
     );
