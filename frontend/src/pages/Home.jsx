@@ -247,6 +247,7 @@ export default function Home() {
                                             </ListGroup>
                                         </Card.Body>
                                     </Card>
+                                    
 
 {/*                                     <Card className="mb-4">
                                         <Card.Body>
@@ -270,10 +271,13 @@ export default function Home() {
                                             )}
                                         </Card.Body>
                                     </Card> */}
-                                </Col></Row>
+                                </Col>
+                            </Row>
+                            </Container>
+                             <Container className="mt-4">
                             <Row>
                                 <Col md={12}>
-                                      <Card className="mb-4">
+                                    <Card className="mb-4">
                                         <Card.Body>
 {/*                                     <h4 className="mb-3">Welcome, <strong>{username}</strong> 👋</h4> */}
                                     {chattingWith && (
@@ -294,10 +298,12 @@ export default function Home() {
                                     )}
                                 </Col>
                             </Row>
+                                    </Container>
                       
-                        <Row>
-                        <Col md={12}>
-                        <Card className="mb-4">
+                         <Container className="mt-4">
+                            <Row>
+                                <Col md={12}>
+                                    <Card className="mb-4">
                                         <Card.Body>
                                             <Card.Title>Suggested Connections</Card.Title>
                                             {users.length === 0 ? (
