@@ -78,23 +78,23 @@ export default function Home() {
     };
 
     const handleSendMessage = async (receiverId) => {
-        const token = localStorage.getItem("accessToken");
-        const config = {
-            headers: { Authorization: `Bearer ${token}` }
-        };
-
-        try {
-            await axios.post("https://django-react-nul2.onrender.com/api/message-request/", {
-                receiver_id: receiverId
-            }, config);
-
-            alert(`Message request sent!`);
-            await fetchUsersAndRequests(); // refresh after sending
-        } catch (error) {
-            const msg = error.response?.data?.error || "Failed to send request.";
-            alert(msg);
-        }
+    const token = localStorage.getItem("accessToken");
+    const config = {
+        headers: { Authorization: `Bearer ${token}` }
     };
+
+    try {
+        await axios.post("https://django-react-nul2.onrender.com/api/message-request/", {
+            receiver_id: receiverId
+        }, config);
+
+        setMessage("Message request sent!"); // Using setMessage to update the state
+        await fetchUsersAndRequests(); // refresh after sending
+    } catch (error) {
+        const msg = error.response?.data?.error || "Failed to send request.";
+        setMessage(msg); // Using setMessage to update the state with the error message
+    }
+};
 
     const handleRespondToRequest = async (requestId, action) => {
         const token = localStorage.getItem("accessToken");
