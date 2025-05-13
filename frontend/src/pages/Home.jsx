@@ -263,8 +263,7 @@ export default function Home() {
                                             onClose={closeChat}
                                         />
                                     )}
-                                               </Card.Body>
-                                        </Card>
+                                             
                                     {!chattingWith && (
                                         <Card className="p-3">
                                             <Card.Body className="text-center">
@@ -274,7 +273,8 @@ export default function Home() {
                                             </Card.Body>
                                         </Card>
                                     )}
-                                           
+                                        </Card.Body>
+                                        </Card>     
                                 </Col>
                             </Row>
                             <Row>
