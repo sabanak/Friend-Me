@@ -130,7 +130,7 @@ export default function Login() {
 
             {/* Link to Register page */}
             <p className="mt-3" style={{ fontFamily: "poppins", fontSize: "14px" }}>
-                Don’t have an account? <Link to="/register">Register</Link>
+                Don’t have an account? <Link to="/register" style={{ color: "#009000" }}>Register</Link>
             </p>
         </div>
     );
