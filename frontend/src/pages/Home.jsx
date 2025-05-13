@@ -263,7 +263,7 @@ export default function Home() {
                                                             onClick={() => handleSendMessage(user.id)}
                                                            
                                                         >
-                                                            ➕ Add
+                                                           <i className="fa fa-plus" style={{ color: "white" }}></i> Add
                                                         </Button>
                                                     </div>
                                                 ))
