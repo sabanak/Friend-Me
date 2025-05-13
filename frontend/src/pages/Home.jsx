@@ -77,24 +77,32 @@ export default function Home() {
         }
     };
 
-    const handleSendMessage = async (receiverId) => {
-    const token = localStorage.getItem("accessToken");
-    const config = {
-        headers: { Authorization: `Bearer ${token}` }
+  const handleSendMessage = async (receiverId) => {
+        const token = localStorage.getItem("accessToken");
+        const config = {
+            headers: { Authorization: `Bearer ${token}` }
+        };
+
+        try {
+            await axios.post("https://django-react-nul2.onrender.com/api/message-request/", {
+                receiver_id: receiverId
+            }, config);
+
+            setMessage("Message request sent successfully!");
+            await fetchUsersAndRequests(); // refresh after sending
+            // Optional: Clear the message after a few seconds
+            setTimeout(() => {
+                setMessage('');
+            }, 3000); // Clear after 3 seconds
+        } catch (error) {
+            const msg = error.response?.data?.error || "Failed to send request.";
+            setMessage(msg);
+            // Optional: Clear the error message after a bit longer
+            setTimeout(() => {
+                setMessage('');
+            }, 5000); // Clear after 5 seconds
+        }
     };
-
-    try {
-        await axios.post("https://django-react-nul2.onrender.com/api/message-request/", {
-            receiver_id: receiverId
-        }, config);
-
-        setMessage("Message request sent!"); // Using setMessage to update the state
-        await fetchUsersAndRequests(); // refresh after sending
-    } catch (error) {
-        const msg = error.response?.data?.error || "Failed to send request.";
-        setMessage(msg); // Using setMessage to update the state with the error message
-    }
-};
 
     const handleRespondToRequest = async (requestId, action) => {
         const token = localStorage.getItem("accessToken");
