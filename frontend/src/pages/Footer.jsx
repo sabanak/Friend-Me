@@ -1,0 +1,12 @@
+// src/footer/Footer.jsx
+import React from 'react';
+
+function Footer() {
+  return (
+    <footer>
+      <p style={{fontWeight:"bold",color:"white"}}>© 2025 Sabana K K. All rights reserved.</p>
+    </footer>
+  );
+}
+
+export default Footer;
