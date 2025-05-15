@@ -134,5 +134,8 @@ export default function Login() {
                 Don’t have an account? <Link to="/register" style={{ color: "#009000" }}>Register</Link>
             </p>
         </div>
+        <footer>
+        <p  style={{ fontFamily: "poppins",fontWeight:"bold",color: "white"}} >© 2025 Sabana K K. All rights reserved.</p>
+      </footer>
     );
 }
