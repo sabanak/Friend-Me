@@ -329,9 +329,10 @@ export default function Home() {
                     </div>
                 )}
             </Container>
-        </div>
-        <footer>
+            <footer>
         <p>© 2025 Sa K K. All rights reserved.</p>
       </footer>
+        </div>
+        
     );
 }
