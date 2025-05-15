@@ -133,9 +133,10 @@ export default function Login() {
             <p className="mt-3" style={{ fontFamily: "poppins", fontSize: "14px" }}>
                 Don’t have an account? <Link to="/register" style={{ color: "#009000" }}>Register</Link>
             </p>
-        </div>
-        <footer>
+              <footer>
         <p  style={{ fontFamily: "poppins",fontWeight:"bold",color: "black"}} >© 2025 Sabana K K. All rights reserved.</p>
       </footer>
+        </div>
+      
     );
 }
