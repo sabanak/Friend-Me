@@ -4,6 +4,7 @@ import Home from "./pages/Home"
 import Layout from './pages/Layout';
 import Register from './pages/Register';
 import Login from './pages/Login'
+import Footer from './pages/Footer';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
           <Route path="register" element={<Register />} />
         </Route>
       </Routes>
+      <Footer />
     </BrowserRouter>
   )
 }
