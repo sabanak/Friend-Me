@@ -329,9 +329,6 @@ export default function Home() {
                     </div>
                 )}
             </Container>
-            <footer>
-        <p  style={{ fontFamily: "poppins",fontWeight:"bold",color: "white"}} >© 2025 Sabana K K. All rights reserved.</p>
-      </footer>
         </div>
         
     );
