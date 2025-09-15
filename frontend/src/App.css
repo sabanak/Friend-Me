@@ -59,3 +59,12 @@ input:focus {
     outline: none;
     border: none;
 }
+/* App.css */
+.responsive-background {
+  background-image: url('/img/background.jpg'); /* Adjust path if needed */
+  background-size: cover; /* Ensures the image covers the entire element */
+  background-position: center; /* Centers the image */
+  background-repeat: no-repeat; /* Prevents image repetition */
+  width: 100%; /* Makes the element take full width */
+  height: 100vh; /* Example: Takes full viewport height */
+}
