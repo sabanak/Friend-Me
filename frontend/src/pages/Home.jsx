@@ -321,7 +321,8 @@ export default function Home() {
                 ) : (
                     <div className="d-flex justify-content-center align-items-center" style={{ height: "80vh" }}>
                         <div className="text-center">
-                            
+                            <h2 className=" " style={{ fontFamily: "poppins", height: '70px', color: "white", fontWeight: "bold" }}>
+                               </h2>
                             <Button onClick={handleLogin} className="me-2" style={{ fontWeight: "900px", fontFamily: "poppins", height: '70px', backgroundColor: "#4CBB17", color: "white", borderRadius: "30px", borderColor: '#4CBB17' }}>Login</Button>
                             <Button onClick={handleRegister} style={{ fontWeight: "900px", fontFamily: "poppins", height: '70px', backgroundColor: "#4CBB17", color: "white", borderRadius: "40px", borderColor: '#4CBB17' }}>Register</Button>
                         </div>
