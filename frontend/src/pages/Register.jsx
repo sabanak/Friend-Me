@@ -65,6 +65,7 @@ export default function Register() {
             </div>
             <div className="fm-auth-form">
                 <div className="fm-auth-card">
+                    <div className="fm-logo">FriendMe</div>
                 <h2>Create account</h2>
                 <p className="fm-auth-sub">Join FriendMe and start chatting 💬</p>
 
