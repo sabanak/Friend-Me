@@ -187,7 +187,7 @@ function ChatBox({ currentUser, other, onClose }) {
                 <div>
                     <div className="fm-chat-title">{other.username}</div>
                     <div className={`fm-status ${connected && !problem ? "on" : ""}`}>
-                        {problem || (typing ? "typing..." : connected ? "Online" : "Connecting...")}
+                        {problem || (typing ? "typing..." : connected ? "Active now" : "Connecting...")}
                     </div>
                 </div>
                 {onClose && <button className="fm-close" onClick={onClose} aria-label="Close chat">✕</button>}
@@ -241,7 +241,7 @@ function ChatBox({ currentUser, other, onClose }) {
                     <button type="button" className="fm-emoji-btn" onClick={() => setShowEmoji((v) => !v)} aria-label="Emoji">😊</button>
                     <input
                         type="text"
-                        placeholder={`Message ${other.username}...`}
+                        placeholder="Message..."
                         value={text}
                         maxLength={2000}
                         onChange={handleChange}
