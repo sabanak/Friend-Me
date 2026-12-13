@@ -10,6 +10,22 @@ function formatTime(ts) {
     return isNaN(d) ? "" : d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 }
 
+const dayKey = (ts) => (ts ? new Date(ts).toDateString() : "");
+
+function dayLabel(ts) {
+    if (!ts) return "";
+    const d = new Date(ts);
+    if (isNaN(d)) return "";
+    const today = new Date();
+    const yesterday = new Date();
+    yesterday.setDate(today.getDate() - 1);
+    if (d.toDateString() === today.toDateString()) return "Today";
+    if (d.toDateString() === yesterday.toDateString()) return "Yesterday";
+    return d.toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" });
+}
+
+const EMOJIS = ["😀", "😂", "😍", "🥰", "😎", "🤔", "😢", "🔥", "👍", "🙏", "🎉", "❤️"];
+
 /**
  * Props:
  *  currentUser - username of the logged-in user (string)
@@ -22,6 +38,7 @@ function ChatBox({ currentUser, other, onClose }) {
     const [connected, setConnected] = useState(false);
     const [typing, setTyping] = useState(false);
     const [problem, setProblem] = useState(null); // why the chat cannot connect
+    const [showEmoji, setShowEmoji] = useState(false);
 
     const socketRef = useRef(null);
     const bottomRef = useRef(null);
@@ -162,52 +179,78 @@ function ChatBox({ currentUser, other, onClose }) {
     return (
         <div className="fm-chat-root">
             <div className="fm-chat-header">
-                {onClose && (
-                    <button className="fm-back" onClick={onClose} aria-label="Back">←</button>
-                )}
-                <Avatar name={other.username} size={42} />
+                {onClose && <button className="fm-back" onClick={onClose} aria-label="Back">←</button>}
+                <div className="fm-avatar-wrap">
+                    <Avatar name={other.username} size={44} />
+                    <span className={`fm-dot ${connected ? "on" : ""}`} />
+                </div>
                 <div>
                     <div className="fm-chat-title">{other.username}</div>
-                    <div className={`fm-status ${connected ? "on" : ""}`}>
-                        {problem || (typing ? "typing..." : connected ? "● connected" : "○ reconnecting...")}
+                    <div className={`fm-status ${connected && !problem ? "on" : ""}`}>
+                        {problem || (typing ? "typing..." : connected ? "Online" : "Connecting...")}
                     </div>
                 </div>
-                {onClose && (
-                    <button className="fm-close" onClick={onClose} aria-label="Close chat">✕</button>
-                )}
+                {onClose && <button className="fm-close" onClick={onClose} aria-label="Close chat">✕</button>}
             </div>
 
-            <div className="fm-messages">
+            <div className="fm-messages" onClick={() => setShowEmoji(false)}>
                 {messages.length === 0 && (
                     <div className="fm-empty" style={{ margin: "auto" }}>
-                        <span className="fm-emoji">👋</span>Say hi to {other.username}!
+                        <span className="fm-emoji">👋</span>
+                        Say hi to {other.username}!
                     </div>
                 )}
                 {messages.map((msg, i) => {
+                    const prev = messages[i - 1];
+                    const next = messages[i + 1];
                     const mine = msg.sender === currentUser;
+                    const newDay = !prev || dayKey(prev.timestamp) !== dayKey(msg.timestamp);
+                    const first = !prev || prev.sender !== msg.sender || newDay;
+                    const last = !next || next.sender !== msg.sender || dayKey(next.timestamp) !== dayKey(msg.timestamp);
                     return (
-                        <div key={msg.id ?? `tmp-${i}`} className={`fm-bubble ${mine ? "mine" : "theirs"}`}>
-                            {msg.message}
-                            <span className="fm-time">{formatTime(msg.timestamp)}</span>
+                        <div key={msg.id ?? `tmp-${i}`}>
+                            {newDay && dayLabel(msg.timestamp) && <div className="fm-day"><span>{dayLabel(msg.timestamp)}</span></div>}
+                            <div className={`fm-row ${mine ? "mine" : "theirs"} ${first ? "" : "tight"}`}>
+                                {!mine && (last ? <Avatar name={other.username} size={28} /> : <span className="fm-spacer" />)}
+                                <div className={`fm-bubble ${mine ? "mine" : "theirs"} ${first ? "" : "notfirst"}`}>
+                                    {msg.message}
+                                    {last && <span className="fm-time">{formatTime(msg.timestamp)}</span>}
+                                </div>
+                            </div>
                         </div>
                     );
                 })}
-                {typing && <div className="fm-typing">{other.username} is typing...</div>}
+                {typing && (
+                    <div className="fm-row theirs">
+                        <Avatar name={other.username} size={28} />
+                        <div className="fm-bubble theirs fm-dots"><i /><i /><i /></div>
+                    </div>
+                )}
                 <div ref={bottomRef} />
             </div>
 
-            <div className="fm-composer">
-                <input
-                    type="text"
-                    placeholder="Type a message..."
-                    value={text}
-                    maxLength={2000}
-                    onChange={handleChange}
-                    onKeyDown={(e) => e.key === "Enter" && sendMessage()}
-                />
-                <button className="fm-btn fm-send" onClick={sendMessage} disabled={!connected} aria-label="Send">
-                    ➤
-                </button>
+            <div className="fm-composer-wrap">
+                {showEmoji && (
+                    <div className="fm-emoji-pop">
+                        {EMOJIS.map((e) => (
+                            <button key={e} type="button" onClick={() => setText((t) => t + e)}>{e}</button>
+                        ))}
+                    </div>
+                )}
+                <div className="fm-composer">
+                    <button type="button" className="fm-emoji-btn" onClick={() => setShowEmoji((v) => !v)} aria-label="Emoji">😊</button>
+                    <input
+                        type="text"
+                        placeholder={`Message ${other.username}...`}
+                        value={text}
+                        maxLength={2000}
+                        onChange={handleChange}
+                        onKeyDown={(e) => e.key === "Enter" && sendMessage()}
+                    />
+                    <button className="fm-btn fm-send" onClick={sendMessage} disabled={!connected || !text.trim()} aria-label="Send">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M2.5 21.5 23 12 2.5 2.5l-.01 7.4L16 12 2.49 14.1z" /></svg>
+                    </button>
+                </div>
             </div>
         </div>
     );
