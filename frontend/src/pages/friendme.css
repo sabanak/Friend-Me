@@ -142,18 +142,69 @@ a { text-decoration: none; }
 .fm-auth-switch a { color: var(--blue); font-weight: 600; }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 900px) { .fm-main { grid-template-columns: 300px 1fr; } }
+html, body { overflow-x: hidden; }
+img, svg { max-width: 100%; }
+.fm-menu { max-width: calc(100vw - 20px); }
+.fm-bubble { overflow-wrap: anywhere; }
+.fm-header { padding-top: env(safe-area-inset-top); height: calc(var(--hh) + env(safe-area-inset-top)); }
+
+/* Centre without clipping when the keyboard shrinks the screen */
+.fm-auth-form, .fm-hero { display: flex; }
+.fm-auth-card, .fm-hero > div { margin: auto; }
+
+/* Large desktop */
+@media (min-width: 1400px) { .fm-main { max-width: 1100px; grid-template-columns: 400px 1fr; } }
+
+/* Tablet / small laptop: narrower sidebar, side margins */
+@media (max-width: 1024px) {
+    .fm-main { grid-template-columns: 300px 1fr; margin: 12px auto; height: calc(100vh - var(--hh) - var(--fh) - 24px); height: calc(100dvh - var(--hh) - var(--fh) - 24px); }
+}
+@media (max-width: 980px) { .fm-main { width: calc(100% - 24px); } }
+
+/* Phone: one pane at a time, app-like */
 @media (max-width: 768px) {
     :root { --hh: 54px; --fh: 36px; }
-    .fm-header { padding: 0 12px; }
-    .fm-main { grid-template-columns: 1fr; margin: 0; height: calc(100vh - var(--hh) - var(--fh)); height: calc(100dvh - var(--hh) - var(--fh)); }
+    .fm-header { padding-left: 12px; padding-right: 12px; }
+    .fm-main { width: 100%; grid-template-columns: 1fr; margin: 0; height: calc(100vh - var(--hh) - var(--fh)); height: calc(100dvh - var(--hh) - var(--fh)); }
     .fm-panel:first-child, .fm-panel:last-child { border-radius: 0; border-left: none; border-right: none; }
     .fm-hide-mobile { display: none; }
+
+    /* chat open = full screen, like Instagram */
+    .fm-app:has(.fm-chat-root) .fm-header { display: none; }
+    .fm-app:has(.fm-chat-root) .fm-main { height: 100vh; height: 100dvh; }
+    body:has(.fm-chat-root) .fm-footer { display: none; }
+    .fm-chat-header { padding: calc(10px + env(safe-area-inset-top)) 12px 10px; }
+
     .fm-back { display: block; }
     .fm-close { display: none; }
     .fm-bubble { max-width: 80%; }
-    .fm-composer-wrap, .fm-messages { padding-left: 12px; padding-right: 12px; }
+    .fm-messages { padding: 12px; }
+    .fm-composer-wrap { padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); }
+    .fm-emoji-pop { left: 12px; right: 12px; }
+
+    /* 16px inputs stop iOS from zooming in on focus */
+    .fm-composer input, .fm-input, .fm-search { font-size: 16px; }
+    .fm-item { padding: 10px 16px; }
+    .fm-tab { padding: 13px 10px; }
+    .fm-btn { min-height: 36px; }
+
     .fm-auth-card, .fm-hero > div { border: none; background: transparent; padding: 20px 10px; }
     .fm-auth-switch { margin: 20px -10px 0; }
     .fm-footer { font-size: 0.68rem; }
+}
+
+/* Small phones */
+@media (max-width: 400px) {
+    .fm-brand { font-size: 1.7rem; }
+    .fm-logo, .fm-hero h1 { font-size: 2.8rem; }
+    .fm-bubble { max-width: 86%; font-size: 0.9rem; }
+    .fm-stories { gap: 10px; padding-left: 12px; }
+    .fm-auth-card, .fm-hero > div { padding: 16px 4px; }
+}
+
+/* Landscape phones: reclaim vertical space */
+@media (max-height: 480px) and (orientation: landscape) {
+    :root { --hh: 46px; --fh: 0px; }
+    .fm-footer { display: none; }
+    .fm-auth-form, .fm-hero { align-items: flex-start; }
 }
