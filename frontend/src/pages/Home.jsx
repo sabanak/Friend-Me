@@ -1,63 +1,57 @@
-
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import axios from "axios";
-import { Button, Container, Row, Col, Card, ListGroup, Navbar, Nav, NavDropdown } from 'react-bootstrap';
-import { useNavigate } from 'react-router-dom';
-import ChatBox from './ChatBox'; // Import ChatBox component
-// import { useToasts } from 'react-toast-notifications';// You can use a notification library
+import { Dropdown } from "react-bootstrap";
+import { useNavigate } from "react-router-dom";
+import ChatBox from "./ChatBox";
+import Avatar from "./Avatar";
+
+const API = "https://django-react-nul2.onrender.com/api";
+
+const authConfig = () => ({
+    headers: { Authorization: `Bearer ${localStorage.getItem("accessToken")}` },
+});
 
 export default function Home() {
     const [username, setUsername] = useState("");
     const [isLoggedIn, setLoggedIn] = useState(false);
     const [users, setUsers] = useState([]);
-    const [message, setMessage] = useState('');
     const [incomingRequests, setIncomingRequests] = useState([]);
-    const [friends, setFriends] = useState([]); // State to store the list of friends
-    const [chattingWith, setChattingWith] = useState(null); // For storing the username of the user being chatted with
+    const [friends, setFriends] = useState([]);
+    const [chattingWith, setChattingWith] = useState(null); // friend object {id, username}
+    const [toast, setToast] = useState(null); // {text, type}
+    const [tab, setTab] = useState("friends");
+    const [search, setSearch] = useState("");
     const navigate = useNavigate();
+
+    const showToast = (text, type = "success", ms = 3000) => {
+        setToast({ text, type });
+        setTimeout(() => setToast(null), ms);
+    };
 
     useEffect(() => {
         const checkLoggedInUser = async () => {
-            const token = localStorage.getItem("accessToken");
-            if (!token) {
-                setLoggedIn(false);
-                setUsername("");
-                return;
-            }
-
-            const config = {
-                headers: { "Authorization": `Bearer ${token}` }
-            };
-
+            if (!localStorage.getItem("accessToken")) return;
             try {
-                // Get current user
-                const userRes = await axios.get("https://django-react-nul2.onrender.com/api/user/", config);
+                const userRes = await axios.get(`${API}/user/`, authConfig());
                 setUsername(userRes.data.username);
                 setLoggedIn(true);
-
-                await fetchUsersAndRequests();
-                await fetchFriends(); // Fetch the initial list of friends
+                await Promise.all([fetchUsersAndRequests(), fetchFriends()]);
             } catch (error) {
                 console.error("Login check failed:", error);
                 setLoggedIn(false);
                 setUsername("");
             }
         };
-
         checkLoggedInUser();
     }, []);
 
     const fetchUsersAndRequests = async () => {
-        const token = localStorage.getItem("accessToken");
-        const config = {
-            headers: { Authorization: `Bearer ${token}` }
-        };
-
         try {
-            const usersRes = await axios.get("https://django-react-nul2.onrender.com/api/users/", config);
+            const [usersRes, requestsRes] = await Promise.all([
+                axios.get(`${API}/users/`, authConfig()),
+                axios.get(`${API}/message-requests/received/`, authConfig()),
+            ]);
             setUsers(usersRes.data);
-
-            const requestsRes = await axios.get("https://django-react-nul2.onrender.com/api/message-requests/received/", config);
             setIncomingRequests(requestsRes.data);
         } catch (error) {
             console.error("Failed to fetch users/requests:", error);
@@ -65,271 +59,192 @@ export default function Home() {
     };
 
     const fetchFriends = async () => {
-        const token = localStorage.getItem("accessToken");
-        const config = {
-            headers: { Authorization: `Bearer ${token}` }
-        };
-
         try {
-            const friendsRes = await axios.get("https://django-react-nul2.onrender.com/api/friends/", config);
-            setFriends(friendsRes.data); // Assuming your API returns a list of friend objects/usernames
+            const res = await axios.get(`${API}/friends/`, authConfig());
+            setFriends(res.data);
         } catch (error) {
             console.error("Failed to fetch friends:", error);
         }
     };
 
-  const handleSendMessage = async (receiverId) => {
-        const token = localStorage.getItem("accessToken");
-        const config = {
-            headers: { Authorization: `Bearer ${token}` }
-        };
-
+    const handleSendRequest = async (receiverId) => {
         try {
-            await axios.post("https://django-react-nul2.onrender.com/api/message-request/", {
-                receiver_id: receiverId
-            }, config);
-
-            setMessage("Friend request sent successfully!");
-            await fetchUsersAndRequests(); // refresh after sending
-            // Optional: Clear the message after a few seconds
-            setTimeout(() => {
-                setMessage('');
-            }, 3000); // Clear after 3 seconds
+            await axios.post(`${API}/message-request/`, { receiver_id: receiverId }, authConfig());
+            showToast("Friend request sent!");
+            await fetchUsersAndRequests();
         } catch (error) {
-            const msg = error.response?.data?.error || "Failed to send request.";
-            setMessage(msg);
-            // Optional: Clear the error message after a bit longer
-            setTimeout(() => {
-                setMessage('');
-            }, 5000); // Clear after 5 seconds
+            showToast(error.response?.data?.error || "Failed to send request.", "error", 5000);
         }
     };
 
     const handleRespondToRequest = async (requestId, action) => {
-        const token = localStorage.getItem("accessToken");
-        const config = {
-            headers: { Authorization: `Bearer ${token}` }
-        };
-
         try {
-            const response = await axios.patch(
-                `https://django-react-nul2.onrender.com/api/message-requests/${requestId}/respond/`,
-                { status: action },
-                config
-            );
-
+            await axios.patch(`${API}/message-requests/${requestId}/respond/`, { status: action }, authConfig());
             if (action === "accepted") {
-                const acceptedReq = incomingRequests.find(req => req.id === requestId);
+                const acceptedReq = incomingRequests.find((req) => req.id === requestId);
                 if (acceptedReq) {
-                    // Immediately update the UI
-                    setFriends(prevFriends => {
-                        // Avoid adding duplicates
-                        if (!prevFriends.find(friend => friend.id === acceptedReq.sender.id)) {
-                            return [...prevFriends, acceptedReq.sender];
-                        }
-                        return prevFriends;
-                    });
-                    // Optionally open the chat immediately
-                    openChat(acceptedReq.sender.username);
+                    setFriends((prev) =>
+                        prev.some((f) => f.id === acceptedReq.sender.id) ? prev : [...prev, acceptedReq.sender]
+                    );
+                    setChattingWith(acceptedReq.sender);
                 }
-                await fetchFriends(); // Re-fetch the friends list to ensure it's up-to-date
-                console.log("Friends state after fetch:", friends); // Log the state *after* fetchFriends completes
+                await fetchFriends();
             }
-
-            await fetchUsersAndRequests(); // Refresh requests
+            await fetchUsersAndRequests();
         } catch (error) {
             console.error("Respond error:", error.response?.data || error.message);
-            alert("Failed to update message request.");
+            showToast("Failed to update request.", "error");
         }
     };
-
-    const handleLogin = () => navigate('/login');
-    const handleRegister = () => navigate('/register');
 
     const handleLogout = async () => {
-        const accessToken = localStorage.getItem("accessToken");
-        const refreshToken = localStorage.getItem("refreshToken");
-
-        if (accessToken && refreshToken) {
-            const config = {
-                headers: { "Authorization": `Bearer ${accessToken}` }
-            };
-
-            try {
-                await axios.post("https://django-react-nul2.onrender.com/api/logout/", { refresh: refreshToken }, config);
-                localStorage.removeItem("accessToken");
-                localStorage.removeItem("refreshToken");
-                setLoggedIn(false);
-                setUsername("");
-                setUsers([]);
-                setIncomingRequests([]);
-                setFriends([]);
-                setChattingWith(null);
-            } catch (error) {
-                console.error("Logout failed:", error.response?.data || error.message);
-            }
+        const refresh = localStorage.getItem("refreshToken");
+        try {
+            await axios.post(`${API}/logout/`, { refresh }, authConfig());
+        } catch (error) {
+            console.error("Logout failed:", error.response?.data || error.message);
+        } finally {
+            localStorage.removeItem("accessToken");
+            localStorage.removeItem("refreshToken");
+            setLoggedIn(false);
+            setUsername("");
+            setUsers([]);
+            setIncomingRequests([]);
+            setFriends([]);
+            setChattingWith(null);
         }
     };
 
-    const openChat = (otherUsername) => {
-        setChattingWith(otherUsername);
-    };
+    // ---------- Logged out: landing ----------
+    if (!isLoggedIn) {
+        return (
+            <div className="fm-hero">
+                <div>
+                    <h1>Friend<span>Me</span> 💬</h1>
+                    <p>Find people, make friends, and start chatting in real time.</p>
+                    <button className="fm-btn lg" onClick={() => navigate("/login")}>Login</button>
+                    <button className="fm-btn lg ghost" onClick={() => navigate("/register")}>Register</button>
+                </div>
+            </div>
+        );
+    }
 
-    const closeChat = () => {
-        setChattingWith(null);
-    };
+    // ---------- Logged in ----------
+    const friendIds = new Set(friends.map((f) => f.id));
+    const q = search.trim().toLowerCase();
+    const matches = (u) => u.username.toLowerCase().includes(q);
+    const visibleFriends = friends.filter(matches);
+    const suggestions = users.filter((u) => !friendIds.has(u.id) && u.id !== undefined && matches(u));
 
     return (
-        <div>
-            <Container fluid className="p-0">
-                {isLoggedIn ? (
-                    <>
-                        <Navbar bg="white" expand="lg" className="border-bottom shadow-sm">
-                            <Container>
-                                <Navbar.Brand href="#" className="fw-bold " style={{ color: "#4CBB17" }}> FriendMe 💬</Navbar.Brand>
-                                <Navbar.Toggle aria-controls="navbar" />
-                                <Navbar.Collapse id="navbar">
-                                    <Nav className="ms-auto align-items-center">
-                                        <NavDropdown title="🔔" id="notif-dropdown" align="end">
-                                            {incomingRequests.length === 0 ? (
-                                                <NavDropdown.Item>No new requests</NavDropdown.Item>
-                                            ) : (
-                                                incomingRequests.map(req => (
-                                                    <div key={req.id} className="px-3 py-2">
-                                                        <div className="fw-bold">{req.sender.username}</div>
-                                                        <Button
-                                                            variant="outline-success" style={{ backgroundColor: "#4CBB17", borderColor: "#4CBB17", fontWeight: "900px", fontFamily: "poppins", color: "white" }}
-                                                            size="sm"
-                                                            className="me-2 mt-1"
-                                                            onClick={() => handleRespondToRequest(req.id, "accepted")}
-                                                        >
-                                                            Accept
-                                                        </Button>
-                                                        <Button
-                                                            variant="outline-danger" style={{ backgroundColor: "red", borderColor: "red", fontWeight: "900px", fontFamily: "poppins", color: "white" }}
-                                                            size="sm"
-                                                            className="mt-1"
-                                                            onClick={() => handleRespondToRequest(req.id, "rejected")}
-                                                        >
-                                                            Reject
-                                                        </Button>
-                                                    </div>
-                                                ))
-                                            )}
-                                        </NavDropdown>
+        <div className="fm-app">
+            <header className="fm-header">
+                <span className="fm-brand">FriendMe 💬</span>
+                <div className="fm-header-actions">
+                    <Dropdown align="end">
+                        <Dropdown.Toggle variant="light" className="fm-icon-btn" id="requests-dropdown">
+                            🔔
+                            {incomingRequests.length > 0 && <span className="fm-badge">{incomingRequests.length}</span>}
+                        </Dropdown.Toggle>
+                        <Dropdown.Menu className="fm-menu">
+                            {incomingRequests.length === 0 ? (
+                                <div className="fm-empty" style={{ padding: 16 }}>No new requests</div>
+                            ) : (
+                                incomingRequests.map((req) => (
+                                    <div key={req.id} className="fm-request">
+                                        <Avatar name={req.sender.username} size={36} />
+                                        <span className="fm-grow">{req.sender.username}</span>
+                                        <button className="fm-btn" onClick={() => handleRespondToRequest(req.id, "accepted")}>Accept</button>
+                                        <button className="fm-btn danger" onClick={() => handleRespondToRequest(req.id, "rejected")}>✕</button>
+                                    </div>
+                                ))
+                            )}
+                        </Dropdown.Menu>
+                    </Dropdown>
 
-                                        <NavDropdown title={<span>👤 {username}</span>} id="profile-dropdown" align="end">
-                                            <NavDropdown.Item onClick={handleLogout} style={{backgroundColor:'white',color:'black'}}>Logout</NavDropdown.Item>
-                                        </NavDropdown>
-                                    </Nav>
-                                </Navbar.Collapse>
-                            </Container>
-                        </Navbar>
-                        <Container className="mt-4">
-                            <Row>
-                                <Col md={12}>
-                                    <h4 className="mb-3" style={{color:"white"}}>Welcome, <strong>{username}</strong> 👋</h4>
-                                </Col>
-                            </Row>
-                            <Row>
-                                <Col md={12}>
-                                    <Card className="mb-4">
-                                        <Card.Body>
-                                            <Card.Title>Friends</Card.Title>
-                                            <ListGroup variant="flush">
-                                                {friends.length > 0 ? (
-                                                    friends.map(friend => (
-                                                        <ListGroup.Item
-                                                            key={friend.id || friend.email} // Use email as unique key if id is not consistently available
-                                                            className="d-flex justify-content-between align-items-center"
-                                                        >
-                                                            <span>{friend.username}</span>
-                                                            <Button style={{ fontWeight: "900px", fontFamily: "poppins", backgroundColor: "#4CBB17", color: "white", borderColor: '#4CBB17' }}
-                                                                size="sm"
-                                                                variant="outline-success"
-                                                                onClick={() => openChat(friend.username)}
-                                                            >
-                                                                Chat
-                                                            </Button>
-                                                        </ListGroup.Item>
-                                                    ))
-                                                ) : (
-                                                    <div className="text-muted">No friends yet.</div>
-                                                )}
-                                            </ListGroup>
-                                        </Card.Body>
-                                    </Card>
-                                </Col>
-                            </Row>
-                            <Row className="mb-4">
-                                <Col md={12}>
-                                    
-                                    {chattingWith && (
-                        
-                                        <ChatBox
-                                            currentUser={username}
-                                            otherUsername={chattingWith}
-                                            onClose={closeChat}
-                                        />
-                                                
-                                    )}
-                                             
-                                    {!chattingWith && (
-                                        <Card>
-                                            <Card.Body className="text-center">
-                                                <Card.Title>Start a Chat</Card.Title>
-                                                <Card.Text>Select a friend to begin chatting.</Card.
-                                                    Text>
-                                            </Card.Body>
-                                        </Card>
-                                    )}
-                                        
-                                </Col>
-                            </Row>
-                            {message && (
-                <div className={`notification ${message.includes('Failed') ? 'error' : 'success'}`} style={{color:"white",fontWeight:"bold"}}>
-                    {message}
+                    <Dropdown align="end">
+                        <Dropdown.Toggle variant="light" className="fm-icon-btn" id="profile-dropdown">
+                            <Avatar name={username} size={26} /> {username}
+                        </Dropdown.Toggle>
+                        <Dropdown.Menu className="fm-menu" style={{ minWidth: 160 }}>
+                            <Dropdown.Item onClick={handleLogout}>Logout</Dropdown.Item>
+                        </Dropdown.Menu>
+                    </Dropdown>
                 </div>
-            )}
-                            <Row>
-                                <Col md={12}>
-                                    <Card className="mb-4">
-                                        <Card.Body>
-                                            <Card.Title>Suggested Connections</Card.Title>
-                                            {users.length === 0 ? (
-                                                <div className="text-muted">No users available right now.</div>
-                                            ) : (
-                                                users.map(user => (
-                                                    <div key={user.id} className="d-flex justify-content-between align-items-center mb-2">
-                                                        <div>{user.username}</div>
-                                                        <Button
-                                                            size="sm" style={{ fontWeight: "900px", fontFamily: "poppins", backgroundColor: "#4CBB17", color: "white", borderColor: '#4CBB17' }}
-                                                            variant="outline-primary"
-                                                            onClick={() => handleSendMessage(user.id)}
-                                                        >
-                                                            Add
-                                                        </Button>
-                                                    </div>
-                                                ))
-                                            )}
-                                        </Card.Body>
-                                    </Card>
-                                </Col>
-                            </Row>
-                        </Container>
-                    </>
-                ) : (
-                    <div className="d-flex justify-content-center align-items-center" style={{ height: "80vh" }}>
-                        <div className="text-center">
-                            <h2 className=" " style={{ fontFamily: "poppins", height: '70px', color: "white", fontWeight: "bold" }}>
-                               </h2>
-                            <Button onClick={handleLogin} className="me-2" style={{ fontWeight: "900px", fontFamily: "poppins", height: '70px', backgroundColor: "#4CBB17", color: "white", borderRadius: "30px", borderColor: '#4CBB17' }}>Login</Button>
-                            <Button onClick={handleRegister} style={{ fontWeight: "900px", fontFamily: "poppins", height: '70px', backgroundColor: "#4CBB17", color: "white", borderRadius: "40px", borderColor: '#4CBB17' }}>Register</Button>
-                        </div>
+            </header>
+
+            <main className="fm-main">
+                {/* Sidebar */}
+                <aside className={`fm-panel ${chattingWith ? "fm-hide-mobile" : ""}`}>
+                    <div className="fm-tabs">
+                        <button className={`fm-tab ${tab === "friends" ? "active" : ""}`} onClick={() => setTab("friends")}>
+                            Friends ({friends.length})
+                        </button>
+                        <button className={`fm-tab ${tab === "discover" ? "active" : ""}`} onClick={() => setTab("discover")}>
+                            Discover
+                        </button>
                     </div>
-                )}
-            </Container>
+                    <input
+                        className="fm-search"
+                        placeholder="Search people..."
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                    />
+                    <div className="fm-list">
+                        {tab === "friends" ? (
+                            visibleFriends.length === 0 ? (
+                                <div className="fm-empty">
+                                    <span className="fm-emoji">🫶</span>
+                                    {friends.length === 0 ? "No friends yet. Try the Discover tab!" : "No matches."}
+                                </div>
+                            ) : (
+                                visibleFriends.map((friend) => (
+                                    <button
+                                        key={friend.id}
+                                        className={`fm-item ${chattingWith?.id === friend.id ? "active" : ""}`}
+                                        onClick={() => setChattingWith(friend)}
+                                    >
+                                        <Avatar name={friend.username} />
+                                        <span className="fm-item-name">{friend.username}</span>
+                                    </button>
+                                ))
+                            )
+                        ) : suggestions.length === 0 ? (
+                            <div className="fm-empty">
+                                <span className="fm-emoji">🔍</span>No one to suggest right now.
+                            </div>
+                        ) : (
+                            suggestions.map((user) => (
+                                <div key={user.id} className="fm-item">
+                                    <Avatar name={user.username} />
+                                    <span className="fm-item-name">{user.username}</span>
+                                    <button className="fm-btn" onClick={() => handleSendRequest(user.id)}>Add</button>
+                                </div>
+                            ))
+                        )}
+                    </div>
+                </aside>
+
+                {/* Chat pane */}
+                <section className={`fm-panel ${!chattingWith ? "fm-hide-mobile" : ""}`}>
+                    {chattingWith ? (
+                        <ChatBox
+                            key={chattingWith.id}
+                            currentUser={username}
+                            other={chattingWith}
+                            onClose={() => setChattingWith(null)}
+                        />
+                    ) : (
+                        <div className="fm-empty" style={{ margin: "auto" }}>
+                            <span className="fm-emoji">💬</span>
+                            <h5>Welcome, {username}!</h5>
+                            Select a friend to start chatting.
+                        </div>
+                    )}
+                </section>
+            </main>
+
+            {toast && <div className={`fm-toast ${toast.type}`}>{toast.text}</div>}
         </div>
-        
     );
 }

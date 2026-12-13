@@ -1,12 +1,9 @@
+import React from "react";
 
-import React from 'react';
-
-function Footer() {
+export default function Footer() {
   return (
-    <footer>
-      <p style={{fontWeight:"bold",color:"white",position:"fixed",bottom:0,textAlign:"center", left:0, right:0}}>© 2025 Sabana K K. All rights reserved.</p>
+    <footer className="fm-footer" style={{ height: 48 }}>
+      © 2025 Sabana K K. All rights reserved.
     </footer>
   );
 }
-
-export default Footer;
