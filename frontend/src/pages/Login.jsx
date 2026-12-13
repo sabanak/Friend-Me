@@ -58,6 +58,7 @@ export default function Login() {
             </div>
             <div className="fm-auth-form">
                 <div className="fm-auth-card">
+                    <div className="fm-logo">FriendMe</div>
                 <h2>Welcome back</h2>
                 <p className="fm-auth-sub">Login to continue chatting 👋</p>
 
