@@ -25,10 +25,18 @@ export default function Login() {
 
         try {
             const res = await axios.post(LOGIN_URL, formData);
-            // SimpleJWT returns { access, refresh }; adjust if your view names them differently
-            const { access, refresh } = res.data;
+            const d = res.data || {};
+            const access = d.access || d.access_token || d.token || d.tokens?.access || d.data?.access;
+            const refresh = d.refresh || d.refresh_token || d.tokens?.refresh || d.data?.refresh;
+
+            if (!access) {
+                console.log("LOGIN RESPONSE:", d);
+                setError(`Login worked but no access token was found. Response keys: ${Object.keys(d).join(", ") || "(empty)"}`);
+                return;
+            }
+
             localStorage.setItem("accessToken", access);
-            localStorage.setItem("refreshToken", refresh);
+            if (refresh) localStorage.setItem("refreshToken", refresh);
             navigate("/");
         } catch (err) {
             const data = err.response?.data;
