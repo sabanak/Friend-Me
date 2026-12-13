@@ -176,11 +176,11 @@ export default function Home() {
     return (
         <div className="fm-app">
             <header className="fm-header">
-                <span className="fm-brand">FriendMe 💬</span>
+                <span className="fm-brand">FriendMe</span>
                 <div className="fm-header-actions">
                     <Dropdown align="end">
                         <Dropdown.Toggle variant="light" className="fm-icon-btn" id="requests-dropdown">
-                            🔔
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z" /></svg>
                             {incomingRequests.length > 0 && <span className="fm-badge">{incomingRequests.length}</span>}
                         </Dropdown.Toggle>
                         <Dropdown.Menu className="fm-menu">
@@ -213,6 +213,7 @@ export default function Home() {
             <main className="fm-main">
                 {/* Sidebar */}
                 <aside className={`fm-panel ${chattingWith ? "fm-hide-mobile" : ""}`}>
+                    <div className="fm-side-title">{username} <span>▾</span></div>
                     <div className="fm-tabs">
                         <button className={`fm-tab ${tab === "friends" ? "active" : ""}`} onClick={() => setTab("friends")}>
                             Friends ({friends.length})
@@ -282,10 +283,10 @@ export default function Home() {
                             onClose={() => setChattingWith(null)}
                         />
                     ) : (
-                        <div className="fm-empty" style={{ margin: "auto" }}>
-                            <span className="fm-emoji">💬</span>
-                            <h5>Welcome, {username}!</h5>
-                            Select a friend to start chatting.
+                        <div className="fm-empty fm-ig-empty">
+                            <span className="fm-ig-circle">✈</span>
+                            <h5>Your messages</h5>
+                            Send a message to a friend to start chatting.
                         </div>
                     )}
                 </section>
