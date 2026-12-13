@@ -57,8 +57,14 @@ export default function Register() {
     };
 
     return (
-        <div className="fm-auth-bg">
-            <div className="fm-auth-card">
+        <div className="fm-auth-split">
+            <div className="fm-auth-brand">
+                <h1>Friend<span>Me</span></h1>
+                <p>Connect with friends. Chat in real time.</p>
+                <div className="fm-features"><div>⚡ Real-time chat</div><div>🤝 Friend requests</div><div>🔔 Instant alerts</div></div>
+            </div>
+            <div className="fm-auth-form">
+                <div className="fm-auth-card">
                 <h2>Create account</h2>
                 <p className="fm-auth-sub">Join FriendMe and start chatting 💬</p>
 
@@ -79,6 +85,7 @@ export default function Register() {
                 <p className="fm-auth-switch">
                     Already have an account? <Link to="/login">Login</Link>
                 </p>
+                </div>
             </div>
         </div>
     );
