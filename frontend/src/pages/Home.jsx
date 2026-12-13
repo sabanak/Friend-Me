@@ -160,6 +160,7 @@ export default function Home() {
                     <p>Find people, make friends, and start chatting in real time.</p>
                     <button className="fm-btn lg" onClick={() => navigate("/login")}>Login</button>
                     <button className="fm-btn lg ghost" onClick={() => navigate("/register")}>Register</button>
+                    <div className="fm-features"><div>⚡ Real-time chat</div><div>🤝 Friend requests</div><div>🔔 Instant alerts</div></div>
                 </div>
             </div>
         );
@@ -200,7 +201,7 @@ export default function Home() {
 
                     <Dropdown align="end">
                         <Dropdown.Toggle variant="light" className="fm-icon-btn" id="profile-dropdown">
-                            <Avatar name={username} size={26} /> {username}
+                            <Avatar name={username} size={26} /> <span className="fm-uname">{username}</span>
                         </Dropdown.Toggle>
                         <Dropdown.Menu className="fm-menu" style={{ minWidth: 160 }}>
                             <Dropdown.Item onClick={handleLogout}>Logout</Dropdown.Item>
@@ -226,6 +227,16 @@ export default function Home() {
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                     />
+                    {tab === "friends" && friends.length > 0 && (
+                        <div className="fm-stories">
+                            {friends.slice(0, 12).map((f) => (
+                                <button key={f.id} className="fm-story" onClick={() => setChattingWith(f)}>
+                                    <span className="fm-story-ring"><Avatar name={f.username} size={52} /></span>
+                                    <small>{f.username}</small>
+                                </button>
+                            ))}
+                        </div>
+                    )}
                     <div className="fm-list">
                         {tab === "friends" ? (
                             visibleFriends.length === 0 ? (
