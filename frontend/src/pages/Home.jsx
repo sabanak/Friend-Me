@@ -28,18 +28,54 @@ export default function Home() {
         setTimeout(() => setToast(null), ms);
     };
 
+    const clearSession = () => {
+        localStorage.removeItem("accessToken");
+        localStorage.removeItem("refreshToken");
+        setLoggedIn(false);
+        setUsername("");
+    };
+
+    // Get a new access token using the refresh token. Returns true on success.
+    const refreshAccessToken = async () => {
+        const refresh = localStorage.getItem("refreshToken");
+        if (!refresh || refresh === "undefined") return false;
+        try {
+            const res = await axios.post(`${API}/token/refresh/`, { refresh }); // confirm this URL in urls.py
+            localStorage.setItem("accessToken", res.data.access);
+            return true;
+        } catch {
+            return false;
+        }
+    };
+
     useEffect(() => {
         const checkLoggedInUser = async () => {
-            if (!localStorage.getItem("accessToken")) return;
+            const token = localStorage.getItem("accessToken");
+            if (!token || token === "undefined") {
+                clearSession();
+                return;
+            }
+
+            const loadUser = () => axios.get(`${API}/user/`, authConfig());
+
             try {
-                const userRes = await axios.get(`${API}/user/`, authConfig());
+                let userRes;
+                try {
+                    userRes = await loadUser();
+                } catch (error) {
+                    // Expired token: refresh once and retry
+                    if (error.response?.status === 401 && (await refreshAccessToken())) {
+                        userRes = await loadUser();
+                    } else {
+                        throw error;
+                    }
+                }
                 setUsername(userRes.data.username);
                 setLoggedIn(true);
                 await Promise.all([fetchUsersAndRequests(), fetchFriends()]);
             } catch (error) {
                 console.error("Login check failed:", error);
-                setLoggedIn(false);
-                setUsername("");
+                clearSession(); // bad/expired token: drop it so the user can log in again
             }
         };
         checkLoggedInUser();
