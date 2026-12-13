@@ -49,7 +49,8 @@ function ChatBox({ currentUser, other, onClose }) {
                     headers: { Authorization: `Bearer ${token}` },
                 });
                 if (!res.ok) throw new Error("Failed to load messages");
-                const history = await res.json();
+                const raw = await res.json();
+                const history = Array.isArray(raw) ? raw : raw.results || [];
                 if (cancelled) return;
                 const ids = new Set(history.map((m) => m.id).filter((id) => id != null));
                 // keep any live messages that arrived while history was loading
@@ -96,11 +97,13 @@ function ChatBox({ currentUser, other, onClose }) {
 
             ws.onmessage = (event) => {
                 const data = JSON.parse(event.data);
-                if (data.type === "typing") {
+                // older servers send {message, sender} without a type
+                const kind = data.type || (data.message !== undefined ? "message" : null);
+                if (kind === "typing") {
                     setTyping(true);
                     clearTimeout(typingTimer.current);
                     typingTimer.current = setTimeout(() => setTyping(false), 2500);
-                } else if (data.type === "message") {
+                } else if (kind === "message") {
                     setTyping(false);
                     addMessage(data);
                 }
